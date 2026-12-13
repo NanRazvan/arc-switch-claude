@@ -1,8 +1,12 @@
 # ARC Switch pentru Claude
 
 Un plugin pentru echipa ARC: **skill-ul „fisa-proiect”** (cum se lucrează) + **conectorul ARC** (catalogul și proiectele
-din panou). Cătălin încarcă planul sau schema clientului în Claude, iar Claude face proiectul (ciornă în panou), pune
-întrebările care lipsesc și dă linkul fișei pentru client.
+din panou). Cătălin încarcă planul sau schema clientului în Claude, iar Claude face proiectul (în panou: Clienți ›
+Proiecte, starea „În lucru”, cu Sursa clientului), pune întrebările care lipsesc și dă linkul fișei pentru client.
+
+**Din 0.3.0** (14 dec. 2026): un client = un proiect, cu număr `ARC-…`. La proiect nou Claude trimite și **Sursa**
+(de unde a venit clientul: WhatsApp, telefon, email, showroom, recomandare, târg, site, altul): o deduce din conversație
+și o confirmă, sau o întreabă. Contactul clientului și fișierele lui (planul, pozele) le pune Cătălin în panou.
 
 ```
 .claude-plugin/marketplace.json        lista pluginurilor (acesta e „magazinul”)
