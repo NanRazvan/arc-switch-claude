@@ -44,7 +44,7 @@ Omul din echipă decide. Tu citești, propui și întrebi; nu trimiți nimic cli
 
 6. **Salvează** cu `arc_salveaza_proiect`. Serverul verifică proiectul și întoarce totalurile, dozele și întrebările deschise. **Nu număra și nu aduna tu**: citează cifrele din răspuns.
 
-7. **Arată-i omului rezultatul**, scurt: numărul proiectului (`PRJ-…`), rame, doze, întrebările deschise (numerotate, cu locul fiecăreia) și ce ai presupus tu.
+7. **Arată-i omului rezultatul**, scurt: numărul proiectului (`ARC-…`), rame, doze, întrebările deschise (numerotate, cu locul fiecăreia) și ce ai presupus tu.
 
 8. **Corecturi**: când omul răspunde sau schimbă ceva, salvează din nou cu același `projectId` și cu TOATE camerele (nu doar schimbarea).
 
