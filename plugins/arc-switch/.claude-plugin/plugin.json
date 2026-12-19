@@ -1,7 +1,7 @@
 {
   "name": "arc-switch",
-  "version": "0.3.1",
-  "description": "Pentru echipa ARC: transformă planul sau schema unui client în proiect cu produse ARC și fișa pentru client.",
+  "version": "0.4.0",
+  "description": "Pentru echipa ARC: planul sau schema unui client devine proiect cu produse ARC și fișă; produsele noi de la furnizori ajung corect în panou.",
   "author": {
     "name": "ARC Switch"
   },
@@ -12,6 +12,8 @@
     "intrerupatoare",
     "vectis",
     "fisa",
-    "oferta"
+    "oferta",
+    "produse",
+    "panou"
   ]
 }

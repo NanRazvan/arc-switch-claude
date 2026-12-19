@@ -10,7 +10,7 @@
     {
       "name": "arc-switch",
       "source": "./plugins/arc-switch",
-      "description": "Planul sau schema clientului → proiect cu produse ARC → fișa pentru client."
+      "description": "Planul clientului devine proiect și fișă; produsele noi ale furnizorilor, pregătite pentru panou."
     }
   ]
 }

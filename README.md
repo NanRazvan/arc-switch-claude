@@ -1,7 +1,7 @@
 # ARC Switch pentru Claude
 
 Un plugin pentru echipa ARC: **skill-ul „fisa-proiect”** (cum se lucrează) + **conectorul ARC** (catalogul și proiectele
-din panou). Cătălin încarcă planul sau schema clientului în Claude, iar Claude face proiectul (în panou: Clienți ›
+din panou). Din 0.4.0, și **skill-ul „produse-panou”**: produsele noi de la furnizori, pregătite pentru panou (vezi mai jos). Cătălin încarcă planul sau schema clientului în Claude, iar Claude face proiectul (în panou: Clienți ›
 Proiecte, starea „În lucru”, cu Sursa clientului), pune întrebările care lipsesc și dă linkul fișei pentru client.
 
 **Din 0.3.0** (14 dec. 2026): un client = un proiect, cu număr `ARC-…`. La proiect nou Claude trimite și **Sursa**
@@ -15,7 +15,15 @@ plugins/arc-switch/
   skills/fisa-proiect/SKILL.md         pașii și regulile
   skills/fisa-proiect/tipare.md        cum se citește fiecare fel de document (schemă FEDE, plan, listă …)
   skills/fisa-proiect/vocabular.md     cum se numesc aparatele la alte branduri / în alte limbi
+  skills/produse-panou/SKILL.md        produse noi în panou: pașii, tabelul de introdus, regulile
+  skills/produse-panou/campuri.md      câmpurile reale ale panoului (brand, colecție, finisaj, șablon, cod)
+  skills/produse-panou/furnizori.md    ce e specific fiecărui furnizor și fel de document
 ```
+
+**Produse noi în panou (0.4.0, 19 dec. 2026).** Cătălin încarcă lista, catalogul, Excelul sau pozele furnizorului și
+scrie „adaugă în panou” sau „am primit produse noi de la Rond”. Claude caută ce există deja (`arc_catalog`, `arc_cauta`,
+doar citire: vede numai ce e pe site), dă tabelul de introdus, ce lipsește și pașii în panou („+ Produs nou”, poze,
+engleză, „Pe site”). Nu scrie în panou: conectorul nu are unelte de scriere pentru produse.
 
 Folderul e copiat într-un **repo GitHub separat** (`arc-switch-claude`), din care Claude îl instalează, fără acces la
 codul site-ului. Conectorul NU e în plugin: se adaugă o singură dată ca „custom connector” (mai jos), pentru că are
