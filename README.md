@@ -31,6 +31,10 @@ nevoie de o cheie.
 
 ## Instalare (o singură dată)
 
+> **Din lansare: login cu contul din panou.** Conectorul se adaugă doar cu adresa `https://arcswitch.ro/api/mcp`,
+> fără cheie: Claude deschide loginul panoului, omul apasă „Permite” și Claude lucrează cu drepturile contului lui.
+> Merge deja local (`docs/flux-proiecte.md` › 9). Până la lansare, online rămân pașii de mai jos, cu cheia.
+
 ### 1. Cheia contului din panou
 Panou › Sistem › Utilizatori › contul folosit de Claude (recomandat unul separat, ex. „claude@arcswitch.ro”, rol
 **editor**) › bifează **Enable API Key** › copiază cheia › Save. Debifat = cheia nu mai merge nicăieri.
