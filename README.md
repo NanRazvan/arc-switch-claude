@@ -16,7 +16,7 @@ română simplă, fără termeni tehnici.
 1. **Întreabă dacă are cont în panoul ARC** (editor sau admin). Dacă nu, să-i ceară lui Razvan un cont de editor; oferă-te
    să-i scrii mesajul. Fără cont nu se poate continua. Alt cont (Vercel, GitHub) nu îi trebuie.
 2. **Verifică ce e deja instalat.**
-   - Ai uneltele `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa` și, pentru produse, `arc_panou`,
+   - Ai uneltele `arc_catalog`, `arc_cauta`, `arc_proiect`, `arc_salveaza_proiect`, `arc_fisa` și, pentru produse, `arc_panou`,
      `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`,
      `arc_pune_pe_site`, `arc_pagini`, `arc_schimba_pagini`? Atunci conectorul e gata. Dacă ai doar primele patru, omul îl reconectează (vezi „Probleme”).
    - Ai skill-urile `arc-start`, `fisa-proiect`, `produse-panou`? Atunci pluginul e gata.

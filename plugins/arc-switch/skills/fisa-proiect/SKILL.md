@@ -1,6 +1,6 @@
 ---
 name: fisa-proiect
-description: Transformă ce trimite un client ARC Switch (plan electric, schemă de rame, poză, listă, mesaj) într-un proiect cu produse din catalogul ARC și în fișa pentru client. Folosește-l când cineva din echipa ARC încarcă sau descrie cererea unui client ("fă fișa", "ce rame îi trebuie", "câte doze", "tradu planul ăsta") sau vrea să corecteze un proiect deja salvat. Cere conectorul ARC (uneltele arc_catalog, arc_cauta, arc_salveaza_proiect, arc_fisa).
+description: Transformă ce trimite un client ARC Switch (plan electric, schemă de rame, poză, listă, mesaj) într-un proiect cu produse din catalogul ARC și în fișa pentru client. Folosește-l când cineva din echipa ARC încarcă sau descrie cererea unui client ("fă fișa", "ce rame îi trebuie", "câte doze", "tradu planul ăsta") sau vrea să corecteze un proiect deja salvat. Cere conectorul ARC (uneltele arc_catalog, arc_cauta, arc_proiect, arc_salveaza_proiect, arc_fisa).
 license: Proprietar ARC Switch. Doar pentru echipa ARC.
 ---
 
@@ -47,7 +47,11 @@ Omul din echipă decide. Tu citești, propui și întrebi; nu trimiți nimic cli
 
 7. **Arată-i omului rezultatul**, scurt: numărul proiectului (`ARC-…`), rame, doze, întrebările deschise (numerotate, cu locul fiecăreia) și ce ai presupus tu.
 
-8. **Corecturi**: când omul răspunde sau schimbă ceva, salvează din nou cu același `projectId` și cu TOATE camerele (nu doar schimbarea).
+8. **Corecturi**: echipa poate schimba fișa în panou în timp ce voi vorbiți, deci pleci mereu de la varianta de acum:
+   - citește proiectul cu `arc_proiect` (după `projectId`, numărul `ARC-…` sau numele clientului);
+   - schimbă doar ce a cerut omul și păstrează `id` pe toate rândurile și camerele care rămân; rândurile noi nu au `id`;
+   - salvează cu același `projectId`, cu `revision` primit și cu TOATE camerele (nu doar schimbarea).
+   Dacă serverul spune că fișa s-a schimbat între timp, citește-o din nou și pune corectura peste ea. Nu scoate rânduri pe care nu le recunoști: le-a pus un coleg.
 
 9. **Fișa**: abia când omul spune că e gata, cheamă `arc_fisa` și dă-i linkul (română; engleză dacă clientul e străin). Dacă mai sunt întrebări deschise, spune-i că fișa le arată clientului sus, ca „de confirmat”.
 

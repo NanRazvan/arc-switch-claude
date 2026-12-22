@@ -19,7 +19,7 @@ Pentru tot ce urmează, omul are nevoie de **un cont în panoul ARC, cu rol de e
 ## 1. Verifică legătura cu panoul
 
 Uită-te dacă ai uneltele ARC:
-- pentru clienți: `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa`;
+- pentru clienți: `arc_catalog`, `arc_cauta`, `arc_proiect`, `arc_salveaza_proiect`, `arc_fisa`;
 - pentru produse: `arc_panou`, `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`, `arc_pune_pe_site`;
 - pentru paginile site-ului: `arc_pagini`, `arc_schimba_pagini`.
 
