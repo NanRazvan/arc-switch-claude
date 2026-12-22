@@ -23,7 +23,8 @@ Fiecare rând din `items` are `kind`. Ce e nou cere câmpurile obligatorii; la c
 | Povestea | `story` | 2 sau 3 propoziții: cine sunt, ce fac, din ce |
 | Puncte forte | `highlights` | „Alamă masivă”, „Finisat de mână” |
 | Poza principală | `arc_adauga_poze`, `target: "brand"` | o poză de ambient |
-| Pagina brandului, banda | doar în panou | |
+| Prezentarea de pe pagina brandului | `arc_adauga_poze`, `target: "galerie-brand"` | 4 până la 8 poze mari, cele mai frumoase întâi |
+| Cardurile și banda de pe pagina brandului | `arc_schimba_pagini`, `page: "pagina-brand"` | vezi [pagini.md](pagini.md) |
 
 ## Colecție (`kind: "colectie"`)
 
@@ -44,7 +45,9 @@ Fiecare rând din `items` are `kind`. Ce e nou cere câmpurile obligatorii; la c
 | Variante și funcții | `functionsSummary` | „Prize, întrerupătoare cu manetă, butoane, USB” |
 | Materiale și finisaje | `materialsSummary` | „Alamă masivă, 18 finisaje” |
 | Date tehnice și compatibilitate | `techData` | „Doză rotundă Ø60, adâncime minimă 40 mm” |
-| Prioritate, zona de preț, note interne | doar în panou | |
+| Prioritate, intern | `priority` | `mvp` (la lansare), `faza-2`, `faza-3` |
+| Zona de preț, intern | `priceTier` | `€`, `€€`, `€€€`, `€€€€`, `de-stabilit` |
+| Ce mai e de făcut, observații, interne | `todo`, `notes` | „De cerut poze de la furnizor.” |
 
 Produsele moștenesc de la colecție stilurile, materialele, camerele, montajul, dozele și „clasic sau smart”. Completează-le bine aici și nu le mai repeți.
 
@@ -62,7 +65,7 @@ Produsele moștenesc de la colecție stilurile, materialele, camerele, montajul,
 | Notă pentru client | `note` | „Lucrat manual, fiecare ramă e ușor diferită.” |
 | Nume confirmat | `confirmed` | `true` doar când omul a verificat la producător; atunci sunt obligatorii și `hex`, și `filterColor` |
 | Mostră | `arc_adauga_poze`, `target: "finisaj"` | cheia: `atelier-luxus/BB` |
-| Textură (desen ramă) | doar în panou | |
+| Textură (desen ramă) | `arc_adauga_poze`, `target: "textura"` | cheia: `atelier-luxus/BB`; o poză cu materialul, fără margini |
 
 ## Modul (`kind: "modul"`), doar la aparataj electric
 
@@ -95,10 +98,11 @@ Culoarea manetei sau a inserției de priză, nu a ramei.
 | Culoare, obligatoriu | `hex` | `#b89a62` |
 | Familie de culoare, obligatoriu | `filterColor` | `auriu` |
 | Metalic | `metal` | `true` la auriu, crom |
+| Mostră | `arc_adauga_poze`, `target: "culoare-piesa"` | cheia: adresa culorii |
 
 ## Rând într-o listă (`kind: "lista"`)
 
-`list` e una dintre: `product-types`, `filter-colors`, `styles`, `materials`, `rooms`, `wall-boxes`, `mountings`, `classic-smart`. `name` obligatoriu, `slug` automat. `hint` (o explicație scurtă) merge la `product-types`, `styles`, `wall-boxes`, `mountings`, `classic-smart`. `hex` doar la `filter-colors`, unde e obligatoriu.
+`list` e una dintre: `product-types`, `filter-colors`, `styles`, `materials`, `rooms`, `wall-boxes`, `mountings`, `classic-smart`. `name` obligatoriu, `slug` automat. `hint` (o explicație scurtă) merge la `product-types`, `styles`, `wall-boxes`, `mountings`, `classic-smart`. `hex` doar la `filter-colors`, unde e obligatoriu. `mood` (atmosfera, o frază) doar la `styles`; poza unui stil: `arc_adauga_poze`, `target: "stil"`.
 
 Listele sunt filtrele site-ului: un rând nou apare acolo când are produse. Folosește întâi ce există și adaugă doar dacă omul e sigur că nimic nu se potrivește.
 
@@ -156,7 +160,11 @@ O serie nouă se face împreună cu Razvan și se pune pe site din panou.
 | Poza principală | `arc_adauga_poze`, `target: "produs"` | rezerva paginii |
 | În realitate (galerie) | `arc_adauga_poze`, `target: "galerie"` | piesa montată, într-o cameră |
 | Pe site | `arc_pune_pe_site` | |
-| Se potrivește cu, carduri în plus, desenul, familii de culoare | doar în panou | |
+| Se potrivește cu | `related` | alte produse, după adresă: `["atelier-luxus-facet"]`; se adaugă la cele de acum. Produsul propus trebuie să fie deja salvat. Site-ul nu îl arată încă: pe pagina produsului apar produse în același stil. Spune-i omului |
+| Carduri în plus în catalog | `extraCards` | `[{ "code": "al-n12-120-bl" }]`: încă un card, cu alt finisaj al aceluiași produs; `photo` doar dacă vrei altă poză decât a codului |
+| Desenul (cât nu sunt poze) | `illustration` | `{ "shape": "rotunda", "device": "priza" }`; `plate`, `accent`, `frame` sunt culori. `shape`: `rotunda`, `patrata`, `colturi-rotunjite`; `device`: `maneta`, `rotativ`, `clapeta`, `priza`, `buton`, `tastatura`, `doza-pardoseala`, `lampa` |
+| Familii de culoare (filtru) | `filterColors` | gol = din finisajele codurilor; aproape mereu așa e bine |
+| Disponibilitate, intern | `availability` | `stoc`, `la-comanda` (implicit), `personalizabil` |
 
 O descriere bună spune ce e, din ce e făcut și la ce folosește. Slab: „Un produs premium de excepție, pentru cei mai exigenți clienți.”
 
@@ -201,9 +209,10 @@ Un cod apare pe site când are poză, e bifat „Pe site” (implicit da) și e 
 | Câmp | Ce pui |
 |---|---|
 | `url` | link https direct spre poză sau link Google Drive public |
-| `target` | `cod`, `produs` (poza principală), `galerie` („în realitate”), `brand`, `finisaj` (mostra) |
-| `key` | la `cod`: Codul ARC exact; la `produs` și `galerie`: adresa șablonului; la `brand`: adresa brandului; la `finisaj`: `brand/COD` |
-| `alt` | ce se vede, RO (obligatoriu) și EN: „Priză Noor din alamă, din față” / „Noor brass socket, front view” |
+| `photo` | în loc de `url`: numele fișierului, dacă poza e deja în panou (`arc_pagini`, `page: "poze"`) |
+| `target` | `cod`, `produs` (poza principală), `galerie` („în realitate”), `brand`, `galerie-brand`, `finisaj` (mostra), `textura`, `culoare-piesa`, `stil`, `biblioteca` (doar o urcă, pentru [pagini.md](pagini.md)) |
+| `key` | la `cod`: Codul ARC exact; la `produs` și `galerie`: adresa șablonului; la `brand` și `galerie-brand`: adresa brandului; la `finisaj` și `textura`: `brand/COD`; la `culoare-piesa` și `stil`: adresa lor; la `biblioteca`: numele dorit |
+| `alt` | ce se vede, RO (obligatoriu la `url`) și EN: „Priză Noor din alamă, din față” / „Noor brass socket, front view” |
 
 O poză are cel mult 25 MB. Una deja pusă se înlocuiește cu `overwrite: true`, doar cu acordul omului. Pozele de pe calculator sau telefon intră prin linkul din `arc_produs_stare`, numite după cod.
 

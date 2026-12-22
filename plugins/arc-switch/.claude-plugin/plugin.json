@@ -1,7 +1,7 @@
 {
   "name": "arc-switch",
-  "version": "0.6.0",
-  "description": "Pentru echipa ARC: login cu contul din panou; planul unui client devine proiect și fișă; produsele noi, din listă, Excel sau mesaj, adăugate în panou pas cu pas, cu probă și acord.",
+  "version": "0.7.0",
+  "description": "Pentru echipa ARC: login cu contul din panou; planul unui client devine proiect și fișă; produsele noi, din listă, Excel sau mesaj, adăugate în panou pas cu pas, cu probă și acord; paginile site-ului, schimbate la fel.",
   "author": {
     "name": "ARC Switch"
   },

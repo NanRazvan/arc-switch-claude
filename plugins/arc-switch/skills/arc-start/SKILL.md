@@ -20,7 +20,8 @@ Pentru tot ce urmează, omul are nevoie de **un cont în panoul ARC, cu rol de e
 
 Uită-te dacă ai uneltele ARC:
 - pentru clienți: `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa`;
-- pentru produse: `arc_panou`, `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`, `arc_pune_pe_site`.
+- pentru produse: `arc_panou`, `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`, `arc_pune_pe_site`;
+- pentru paginile site-ului: `arc_pagini`, `arc_schimba_pagini`.
 
 Apoi:
 - **Le ai**: cheamă `arc_panou` dacă omul vrea produse, altfel `arc_catalog`. Dacă răspunde, legătura merge; reține brandurile pentru restul conversației.
@@ -49,7 +50,8 @@ Când legătura merge, un mesaj scurt, cu numărul de branduri primit de la unea
 > 3. adaugi **produse noi**: îmi dai lista, PDF-ul sau un mesaj, îți spun ce e deja în panou și ce lipsește, apoi le salvez cu acordul tău;
 > 4. **imporți un Excel** cu produse, pe bucăți, cu verificare;
 > 5. vezi **ce mai lipsește la un produs** și îl duci până pe site;
-> 6. afli ce e **în catalog** (finisaje, serii, coduri).
+> 6. schimbi **paginile site-ului**: poze de inspirație, prima pagină, filtrele, pagina unui brand, atenționări;
+> 7. afli ce e **în catalog** (finisaje, serii, coduri).
 >
 > Ce vrei să facem?
 
@@ -60,7 +62,7 @@ Dacă omul a trimis deja un fișier sau a spus ce vrea, nu mai întreba: treci d
 | Omul vrea | Folosește |
 | --- | --- |
 | fișa unui client, un plan, o schemă, „câte rame”, un proiect de corectat | skill-ul `fisa-proiect` |
-| produse, finisaje, colecții sau branduri noi, un Excel, o listă sau un catalog de la furnizor, poze de produse, „ce mai lipsește la …”, „pune pe site” | skill-ul `produse-panou` |
+| produse, finisaje, colecții sau branduri noi, un Excel, o listă sau un catalog de la furnizor, poze de produse, „ce mai lipsește la …”, „pune pe site”, paginile site-ului (inspirație, prima pagină, filtre, atenționări) | skill-ul `produse-panou` |
 | o întrebare despre catalog | `arc_cauta` (produse fixe de pe site), `arc_catalog` (Vectis) sau `arc_panou` (și ce e ascuns); răspunde scurt și spune dacă e ascuns |
 
 ## Ce nu faci

@@ -1,6 +1,6 @@
 ---
 name: produse-panou
-description: Ajută echipa ARC Switch să adauge și să completeze produse direct în panoul site-ului, prin conectorul ARC, pas cu pas, până la un produs bun de pus pe site. Citește lista, Excelul, catalogul PDF, pozele sau mesajul unui furnizor (Vectis, Atelier Luxus, Alkri, Rond, Sumum, Alphaplate, Brazier sau unul nou), spune ce e deja în panou și ce lipsește, face o probă, cere acordul și salvează. Folosește-l când cineva scrie "adaugă produs", "pune în panou", "produs nou", "am primit produse noi de la ...", "finisaje noi", "coduri noi", "colecție nouă", "brand nou", "import din Excel", "am un Excel cu produse", "lista de prețuri nouă", "ce mai lipsește la produsul ...", "completează produsul", "pune poze", "pune pe site", "ascunde de pe site" sau încarcă o listă ori poze de produse. Cere conectorul ARC (arc_panou, arc_produs_stare, arc_verifica_coduri, arc_adauga_baza, arc_adauga_produse, arc_adauga_poze, arc_pune_pe_site).
+description: Ajută echipa ARC Switch să adauge și să completeze produse direct în panoul site-ului, prin conectorul ARC, pas cu pas, până la un produs bun de pus pe site, și să schimbe paginile site-ului (inspirație, prima pagină, filtre, pagina unui brand, atenționări). Citește lista, Excelul, PDF-ul, pozele sau mesajul unui furnizor (Vectis, Atelier Luxus, Alkri, Rond, Sumum, Alphaplate, Brazier sau unul nou), spune ce e în panou și ce lipsește, face o probă, cere acordul și salvează. Folosește-l când cineva scrie "adaugă produs", "pune în panou", "am primit produse de la ...", "finisaje noi", "coduri noi", "colecție nouă", "brand nou", "import din Excel", "lista de prețuri", "ce mai lipsește la ...", "completează produsul", "pune poze", "pune pe site", "ascunde", "schimbă prima pagină", "poză de inspirație", "banda brandului", "atenționare pentru client" sau încarcă o listă ori poze de produse. Cere conectorul ARC (uneltele arc_panou, arc_adauga_produse, arc_pagini etc.).
 license: Proprietar ARC Switch. Doar pentru echipa ARC.
 ---
 
@@ -12,6 +12,7 @@ Citește și:
 - [exemple.md](exemple.md): conversații și cereri complete, de urmat ca formă;
 - [excel.md](excel.md): când primești un Excel sau orice listă cu peste 10 coduri;
 - [campuri.md](campuri.md): fiecare câmp, numele lui în unelte și un exemplu bun;
+- [pagini.md](pagini.md): inspirația, prima pagină, filtrele, pagina unui brand, atenționările;
 - [furnizori.md](furnizori.md): ce e specific fiecărui brand și fiecărui fel de document.
 
 ## Cum e făcut catalogul
@@ -33,10 +34,12 @@ Vectis e altfel: clientul își compune rama în configurator, din **serii**. Ve
 | `arc_panou` | ce e în panou, și ascuns: branduri, liste, module, culori, serii; cu `brand`: colecțiile, șabloanele (cu un cod de exemplu, `codeExample`) și finisajele lui |
 | `arc_produs_stare` | un produs: ce e completat, ce lipsește, dacă e pe site și de ce nu, linkul paginii și linkul pentru poze; cu `brand`: lista scurtă a produselor lui |
 | `arc_verifica_coduri` | care coduri există deja (după codul ARC sau al producătorului, și ascunse sau în coș) și care sunt noi; nu ține cont de litere mari sau mici; cel mult 500 odată |
-| `arc_adauga_baza` | brand, colecție, finisaj, modul, culoare de piesă, rând de listă, serie; cel mult 60 de rânduri, toate sau niciunul |
+| `arc_adauga_baza` | brand, colecție, finisaj, modul, culoare de piesă, rând de listă, serie, atenționare pentru client; cel mult 60 de rânduri, toate sau niciunul |
 | `arc_adauga_produse` | șabloane cu codurile lor, cel mult 25 de produse și 100 de coduri pe cerere; un produs greșit nu le oprește pe celelalte |
-| `arc_adauga_poze` | poze din linkuri, cel mult 10 pe cerere |
+| `arc_adauga_poze` | poze din linkuri sau deja urcate în panou, puse la locul lor; cel mult 10 pe cerere |
 | `arc_pune_pe_site` | pune un produs pe site sau îl ascunde |
+| `arc_pagini` | cum arată acum inspirația, prima pagină, pagina Produse, pagina unui brand, atenționările; ce poze sunt urcate |
+| `arc_schimba_pagini` | schimbă paginile acestea; ce trimiți înlocuiește ce era. Vezi întâi [pagini.md](pagini.md) |
 
 `arc_cauta` și `arc_catalog` văd doar ce e deja pe site: nu le folosi ca să afli dacă un cod există. `arc_salveaza_proiect` și `arc_fisa` sunt pentru proiectele clienților, nu pentru produse.
 
@@ -143,6 +146,7 @@ Condu omul de la 1 la 3, dar nu-l ține blocat la 3: spune „se poate pune pe s
 
 - **Poze trimise în conversație**: nu pot trece prin conector. Spune asta simplu și dă linkul pentru poze din `arc_produs_stare` (pagina `/admin/poze-produse?sablon=…`). Omul trage acolo toate fișierele odată, ele se potrivesc cu codurile după nume, apoi **apasă butonul de sub tabel** („Pune 7 poze”): fără el nu se salvează nimic. Roagă-l să le numească după codul ARC sau al producătorului: `N12-120-BB.jpg` merge pe cod, `N12-120-BB_2.jpg` în galeria produsului.
 - **Linkuri**: `arc_adauga_poze`, cu link https direct spre poză sau link Google Drive deschis pentru „oricine are linkul”. Un link spre o pagină cu poze nu merge. Unealta nu are probă: arată întâi lista „poză › cod” și cere „da”. Folosește doar linkuri date de om sau de furnizorul lui.
+- **Alte poze de pe calculator** (brand, textura unui finisaj, inspirație): omul le urcă la linkul `upload` din `arc_pagini` (`page: "poze"`), cu „Încărcare în masă”; tu le pui la locul lor după numele fișierului (`photo` în loc de `url`).
 - **Unde merge poza**: produsul singur, din față, pe codul lui (`cod`); piesa montată într-o cameră, la `galerie`.
 - **Cum arată o poză bună**: din față, decupată (PNG) sau pe fundal alb, minimum 2.000 px pe latura lungă; JPG, PNG, WebP sau AVIF. HEIC de pe telefon se convertește întâi.
 - **`alt`** = ce se vede, o frază, RO și EN: „Priză Noor din alamă, din față”. Doar poze de la producător sau făcute de ARC.
@@ -171,7 +175,7 @@ Spune-o direct, cu ce se face în loc:
 - **Ștergerea** unui produs, cod sau finisaj și **golirea** unui câmp: doar din panou. Tu poți ascunde un produs de pe site sau un singur cod (`onSite: false` pe cod, în `arc_adauga_produse`), la cererea omului.
 - **Un modul cu un desen nou**, pe care site-ul nu-l știe: cere programator (Razvan). Un modul nou cu un desen existent se poate.
 - **Fișierele DWG** nu se pot citi: cere un PDF sau dimensiunile.
-- **Din panou, de mână**: atenționările pentru client, „Se potrivește cu”, cardurile în plus.
+- **Conturile, datele firmei, emailurile și programările**: doar din panou.
 
 ## Greșeli frecvente
 

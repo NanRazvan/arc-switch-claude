@@ -18,7 +18,7 @@ română simplă, fără termeni tehnici.
 2. **Verifică ce e deja instalat.**
    - Ai uneltele `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa` și, pentru produse, `arc_panou`,
      `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`,
-     `arc_pune_pe_site`? Atunci conectorul e gata. Dacă ai doar primele patru, omul îl reconectează (vezi „Probleme”).
+     `arc_pune_pe_site`, `arc_pagini`, `arc_schimba_pagini`? Atunci conectorul e gata. Dacă ai doar primele patru, omul îl reconectează (vezi „Probleme”).
    - Ai skill-urile `arc-start`, `fisa-proiect`, `produse-panou`? Atunci pluginul e gata.
    - Dacă ambele sunt gata, sari la pasul 5.
 3. **Lipsește conectorul**: dă-i omului pașii din „Instalare › 1. Conectorul”, unul câte unul, și așteaptă să-ți
@@ -116,7 +116,7 @@ Ce **nu** face Claude:
 | --- | --- |
 | „Contul tău nu poate conecta Claude” | contul nu e editor sau admin: cere-i lui Razvan rolul |
 | Claude nu are uneltele `arc_…` | în conversație, butonul de unelte de sub caseta de scris › activează „ARC Switch” |
-| Claude nu are `arc_panou` sau `arc_adauga_produse` | conectorul e vechi: Settings › Connectors › ARC Switch › **Disconnect**, apoi **Connect**, și o conversație nouă |
+| Claude nu are `arc_panou`, `arc_adauga_produse` sau `arc_pagini` | conectorul e vechi: Settings › Connectors › ARC Switch › **Disconnect**, apoi **Connect**, și o conversație nouă |
 | Eroare de acces după o vreme | Settings › Connectors › ARC Switch › **Disconnect**, apoi **Connect** din nou |
 | „does not support dynamic client registration” (Claude Code) | actualizează Claude Code |
 | „Conectarea n-a mers” | pornește conectarea din nou din Claude; dacă se repetă, spune-i lui Razvan |
