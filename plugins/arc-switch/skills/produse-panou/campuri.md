@@ -160,7 +160,7 @@ O serie nouă se face împreună cu Razvan și se pune pe site din panou.
 | Poza principală | `arc_adauga_poze`, `target: "produs"` | rezerva paginii |
 | În realitate (galerie) | `arc_adauga_poze`, `target: "galerie"` | piesa montată, într-o cameră |
 | Pe site | `arc_pune_pe_site` | |
-| Se potrivește cu | `related` | alte produse, după adresă: `["atelier-luxus-facet"]`; se adaugă la cele de acum. Produsul propus trebuie să fie deja salvat. Site-ul nu îl arată încă: pe pagina produsului apar produse în același stil. Spune-i omului |
+| Se potrivește cu | `related` | 2 până la 4 produse de cerut împreună, după adresă: la priza Antica, `["antica-toggle-white"]`. Le propui tu, cu motivul; se adaugă la cele de acum. Trebuie să fie deja salvate, iar cele ascunse nu apar. Se văd jos pe pagina produsului și în fereastra lui, în ordinea din panou, cel mult 8. Sub 4, pagina se completează singură cu produse în același stil; fereastra le arată doar pe cele alese. Legătura e într-un singur sens: la celălalt produs se pune separat. La o serie Vectis, apare pe toate paginile seriei |
 | Carduri în plus în catalog | `extraCards` | `[{ "code": "al-n12-120-bl" }]`: încă un card, cu alt finisaj al aceluiași produs; `photo` doar dacă vrei altă poză decât a codului |
 | Desenul (cât nu sunt poze) | `illustration` | `{ "shape": "rotunda", "device": "priza" }`; `plate`, `accent`, `frame` sunt culori. `shape`: `rotunda`, `patrata`, `colturi-rotunjite`; `device`: `maneta`, `rotativ`, `clapeta`, `priza`, `buton`, `tastatura`, `doza-pardoseala`, `lampa` |
 | Familii de culoare (filtru) | `filterColors` | gol = din finisajele codurilor; aproape mereu așa e bine |

@@ -75,11 +75,12 @@ Un tabel mic cu lucruri de același fel (toate finisajele noi, cu nume și culoa
 | Brandul (dacă e nou) | numele | țara, site-ul, o frază despre el (RO și EN), poza |
 | Colecția (dacă e nouă) | numele, felul produselor | doza, montajul, materialul, stilul |
 | Finisajele noi | codul, numele în română | numele în engleză, culoarea, familia de culoare, dacă omul le-a verificat la producător |
-| Produsul | numele, colecția, tipul, descrierea | engleza, subtitlul, detaliile tehnice |
+| Produsul | numele, colecția, tipul, descrierea | engleza, subtitlul, detaliile tehnice, cu ce se potrivește |
 | Codurile | codul, finisajul, ce e pe ramă | codul producătorului, prețul cu moneda, eticheta când două coduri au același finisaj |
 | Ce e ciudat în document | dubluri, coduri scoase din fabricație, finisaje fără explicație, texte ascunse | |
 
 - **Nu întreba ce scrie deja** în document sau în panou: spui ce ai găsit, iar omul corectează.
+- **Cu ce se potrivește propui tu**, nu ceri o listă: 2 până la 4 produse reale din `arc_panou`, puse pe site, fiecare cu motivul lui. „La priza Antica propun întrerupătorul Antica Toggle: aceeași ceramică albă, iar clientul le cere împreună. E bine?”
 - **„Nu știu” e un răspuns.** Îl treci la „de completat”, spui de unde se află (furnizor, catalog) și nu mai întrebi. Dacă fără el nu se poate salva, propui ce se poate: „Las codul SG deoparte și continuăm cu celelalte?”
 - **Dacă omul schimbă ceva** (un nume, un cod), refaci și ce depinde de el: numele în engleză, eticheta, descrierea.
 - **Cuvinte simple.** Explici un termen prima dată când apare: doza (cutia din perete), familia de culoare (filtrul de culoare de pe site), finisajul (culoarea și materialul ramei), cap scară (aprinzi din două locuri).
@@ -138,7 +139,7 @@ Produsele, brandurile, colecțiile și seriile **noi** pornesc ascunse. Dar ce s
 |---|---|
 | **1. Fără asta nu se salvează** | colecția (există sau se creează întâi), numele produsului și, la un produs nou, cel puțin un cod; la fiecare cod: Cod ARC unic, finisaj și module care există în bază, etichetă diferită la două coduri cu aceeași combinație, monedă dacă are preț |
 | **2. Fără asta nu apare pe site** | cel puțin un cod cu poză, descrierea în română, tipul de produs; brandul pus și el pe site. La un cod fără poză clientul vede doar un desen sau o culoare. Colecția ascunsă nu ascunde produsele ei. Un **produs demonstrativ** (cod ilustrativ, ca la Alkri) poate fi deja pe site; `onSite` din `arc_produs_stare` spune cum e. Nu-l pune tu pe site până nu are datele reale: le ceri, apoi trimiți `demo: false` doar după ce omul confirmă |
-| **3. Recomandat** | poză la fiecare cod; descriere, subtitlu și detalii tehnice în română și engleză; codul producătorului; ce e pe ramă; finisaje cu nume RO și EN, culoare și familie de culoare; doza, montajul, materialul și stilul pe colecție; 1 până la 3 poze „în realitate” |
+| **3. Recomandat** | poză la fiecare cod; descriere, subtitlu și detalii tehnice în română și engleză; codul producătorului; ce e pe ramă; finisaje cu nume RO și EN, culoare și familie de culoare; doza, montajul, materialul și stilul pe colecție; 1 până la 3 poze „în realitate”; 2 până la 4 produse la „Se potrivește cu” |
 
 Condu omul de la 1 la 3, dar nu-l ține blocat la 3: spune „se poate pune pe site și așa; ar ieși mai bine cu …”. Două excepții la nivelul 2: la rame configurabile (Vectis), în loc de codul cu poză e nevoie de o serie, care se pune pe site odată cu produsul; la tastaturi smart, poza pe cod nu e obligatorie, dar sunt obligatorii un cod și sistemul (`smart.protocols`, ex. KNX).
 
