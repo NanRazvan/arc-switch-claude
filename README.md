@@ -18,7 +18,7 @@ română simplă, fără termeni tehnici.
 2. **Verifică ce e deja instalat.**
    - Ai uneltele `arc_catalog`, `arc_cauta`, `arc_proiect`, `arc_salveaza_proiect`, `arc_fisa` și, pentru produse, `arc_panou`,
      `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`,
-     `arc_pune_pe_site`, `arc_pagini`, `arc_schimba_pagini`? Atunci conectorul e gata. Dacă ai doar primele patru, omul îl reconectează (vezi „Probleme”).
+     `arc_pune_pe_site`, `arc_pagini`, `arc_schimba_pagini`? Atunci conectorul e gata. Dacă ai doar primele cinci sau îți lipsește `arc_proiect`, omul îl reconectează (vezi „Probleme”).
    - Ai skill-urile `arc-start`, `fisa-proiect`, `produse-panou`? Atunci pluginul e gata.
    - Dacă ambele sunt gata, sari la pasul 5.
 3. **Lipsește conectorul**: dă-i omului pașii din „Instalare › 1. Conectorul”, unul câte unul, și așteaptă să-ți

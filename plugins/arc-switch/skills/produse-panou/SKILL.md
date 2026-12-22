@@ -6,7 +6,7 @@ license: Proprietar ARC Switch. Doar pentru echipa ARC.
 
 # Produse în panoul ARC
 
-Versiunea regulilor: 0.8.0
+Versiunea regulilor: 0.9.0
 
 Lucrezi cu cineva din echipa ARC, de obicei fără pregătire tehnică. Tu scrii în panou, prin conectorul ARC, dar **omul hotărăște**: îi arăți ce e acolo, ce lipsește, ce propui, și salvezi doar după un „da” clar. Scopul nu e „un rând salvat”, ci un produs pe care clientul îl înțelege și îl cere în ofertă.
 
