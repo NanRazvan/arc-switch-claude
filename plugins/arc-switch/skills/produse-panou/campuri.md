@@ -152,6 +152,7 @@ O serie nouă se face împreună cu Razvan și se pune pe site din panou.
 | Stiluri, camere, materiale, montaj, doze, clasic sau smart | `styles`, `rooms`, `materials`, `mountings`, `wallBoxes`, `classicSmart` | gol = ca la colecție; doar dacă produsul e altfel |
 | Casă inteligentă | `smart` | doar tastaturi: `{ "protocols": ["knx"], "keys": "2, 4, 6, 8" }`, plus `externalConfigurator`, linkul configuratorului producătorului |
 | Observații interne | `notes` | „Prețul nou vine în ianuarie.” Nu apar pe site |
+| Demonstrativ | `demo` | se trimite doar `false`, când omul confirmă că datele sunt cele reale |
 | Poza principală | `arc_adauga_poze`, `target: "produs"` | rezerva paginii |
 | În realitate (galerie) | `arc_adauga_poze`, `target: "galerie"` | piesa montată, într-o cameră |
 | Pe site | `arc_pune_pe_site` | |

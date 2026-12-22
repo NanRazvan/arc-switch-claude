@@ -96,7 +96,7 @@ Produsele, brandurile, colecțiile și seriile **noi** pornesc ascunse. Dar ce s
 | Nivel | Ce trebuie |
 |---|---|
 | **1. Fără asta nu se salvează** | colecția (există sau se creează întâi), numele produsului și, la un produs nou, cel puțin un cod; la fiecare cod: Cod ARC unic, finisaj și module care există în bază, etichetă diferită la două coduri cu aceeași combinație, monedă dacă are preț |
-| **2. Fără asta nu apare pe site** | cel puțin un cod cu poză, descrierea în română, tipul de produs; colecția și brandul puse și ele pe site. Codurile fără poză nu apar |
+| **2. Fără asta nu apare pe site** | cel puțin un cod cu poză, descrierea în română, tipul de produs; colecția și brandul puse și ele pe site. Codurile fără poză nu apar. Un **produs demonstrativ** (cod ilustrativ, ca la Alkri) nu se pune pe site până nu are datele reale: le ceri, apoi trimiți `demo: false` doar după ce omul confirmă |
 | **3. Recomandat** | poză la fiecare cod; descriere, subtitlu și detalii tehnice în română și engleză; codul producătorului; ce e pe ramă; finisaje cu nume RO și EN, culoare și familie de culoare; doza, montajul, materialul și stilul pe colecție; 1 până la 3 poze „în realitate” |
 
 Condu omul de la 1 la 3, dar nu-l ține blocat la 3: spune „se poate pune pe site și așa; ar ieși mai bine cu …”. Două excepții la nivelul 2: la rame configurabile (Vectis), în loc de codul cu poză e nevoie de o serie, care se pune pe site odată cu produsul; la tastaturi smart, codul cu poză nu e obligatoriu, dar e obligatoriu sistemul (`smart.protocols`, ex. KNX).

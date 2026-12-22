@@ -40,7 +40,7 @@ Vectis nu are „produse” fixe: clientul își compune rama în configurator. 
 
 - Colecții, ex. Edges și Heritage; modele Noor, Facet, Grace, Regent, Tiara, Carat, Hope. `arc_panou` cu brandul spune în ce colecție e fiecare.
 - Codul producătorului: `N12-120-BB` = cod șablon (`N12`, Noor) + aparatul și mărimea (`120`, `100LT` …) + codul finisajului (ultima bucată, `BB`). Literele din mijloc (C, K, R, LT …) merg în `devices`, la `variant`. La cele din panou, `120` e priză franceză (E) și `121` e priză Schuko (F).
-- Codul ARC NU e codul producătorului: e `al-` + codul producătorului cu litere mici. `N12-120-BB` are Codul ARC `al-n12-120-bb`, iar `N12-120-BB` merge la `manufacturerCode`.
+- Codul ARC NU e codul producătorului: e `al-` + codul producătorului cu litere mici. `N12-120-BB` are Codul ARC `al-n12-120-bb`, iar `N12-120-BB` merge la `manufacturerCode`. Excepție: litera din paranteză trece la sfârșit, `R12-100L(B)-BR` e `al-r12-100l-br-b`.
 - „Cod șablon (producător)” (`modelCode`) = prima bucată: `N12`.
 - Finisajele: codul de două litere al producătorului (BB, BL, BM, BR, BZ, CF …). Unele nu au încă un nume adevărat („Cod RB (de confirmat)”; la fel VX, LG, RA, HC): dacă apar, întreabă ce sunt; nu ghici numele. Când omul îl află, îl schimbi pe finisaj, cu acordul lui pentru `overwrite`.
 - Pozele vin cu codul în numele fișierului, pe fundal alb, 4.000 px: bune, dar ideal decupate. Potrivește fiecare poză cu codul după nume și verifică vizual finisajul pe 2 sau 3 mostre.

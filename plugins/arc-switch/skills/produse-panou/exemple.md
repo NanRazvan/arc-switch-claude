@@ -18,7 +18,7 @@ Inventat: produsul „Aura” (A14) și finisajul SG. Reale: brandul, colecția 
 { "brand": "atelier-luxus" }
 ```
 
-La Noor vede `codeExample`: codul ARC `al-n12-120-bb`, codul producătorului `N12-120-BB`. Deci codul ARC = `al-` + codul producătorului, cu litere mici.
+La Noor vede `codeExample`, de exemplu codul ARC `al-n12-120-bb`, codul producătorului `N12-120-BB`. Deci codul ARC = `al-` + codul producătorului, cu litere mici.
 
 ```json arc_verifica_coduri
 { "codes": ["A14-121-BB", "A14-121-SG", "al-a14-121-bb", "al-a14-121-sg"] }
