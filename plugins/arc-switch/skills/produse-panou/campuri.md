@@ -175,7 +175,7 @@ O descriere bună spune ce e, din ce e făcut și la ce folosește. Slab: „Un 
 | Monedă | `currency` | `EUR` sau `RON` |
 | Disponibilitate | `availability` | `stoc`, `la-comanda`, `nu-se-mai-face`; intern |
 | Observații | `notes` | interne |
-| Poză | `arc_adauga_poze`, `target: "cod"` | fără ea codul nu apare pe site |
+| Poză | `arc_adauga_poze`, `target: "cod"` | fără ea clientul vede doar un desen sau o culoare |
 | Denumire | automat | din șablon, finisaj, posturi și module |
 | Brand, colecție, familie | automat | din șablon |
 | Verificat | `verified` | `true` doar dacă omul a comparat codul cu piesa reală |

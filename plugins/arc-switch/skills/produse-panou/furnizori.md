@@ -15,7 +15,7 @@ O secțiune nouă se adaugă aici după ce a apărut un document real de la acel
 | Alkri | `LF.510.2` | necompletat |
 | Vectis, rame fotografiate | `vectis-cube-1-alb-maneta-alb` | necompletat |
 
-La un brand nou, propune codul producătorului. Arată regula omului o dată, cu un exemplu.
+La un brand nou, propune codul producătorului exact cum e scris, cu majusculele lui, fără prefix. Arată regula omului o dată, cu un exemplu.
 
 ## Vectis (brand configurabil)
 

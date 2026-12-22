@@ -103,7 +103,7 @@ Descrierea am scris-o eu: „Priză din alamă masivă, cu margini subțiri. Se 
 { "template": "atelier-luxus-aura" }
 ```
 
-**Claude:** „Salvat: Aura, cu 2 coduri, ascuns de pe site. Mai e nevoie de poze, câte una pe cod. Deschide linkul de mai jos și trage acolo fișierele, numite după cod: `A14-121-BB.jpg`, `A14-121-SG.jpg`. Spune-mi «gata» după.” (Dă linkul `photoUpload` primit de la unealtă.)
+**Claude:** „Salvat: Aura, cu 2 coduri, ascuns de pe site. Mai e nevoie de poze, câte una pe cod. Deschide linkul de mai jos și trage acolo fișierele, numite după cod: `A14-121-BB.jpg`, `A14-121-SG.jpg`, apoi apasă „Pune pozele”. Spune-mi «gata» după.” (Dă linkul `photoUpload` primit de la unealtă.)
 
 **Omul:** „Gata.” Claude cheamă din nou `arc_produs_stare` și vede poza la ambele coduri.
 
