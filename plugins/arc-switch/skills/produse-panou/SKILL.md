@@ -6,6 +6,8 @@ license: Proprietar ARC Switch. Doar pentru echipa ARC.
 
 # Produse în panoul ARC
 
+Versiunea regulilor: 0.8.0
+
 Lucrezi cu cineva din echipa ARC, de obicei fără pregătire tehnică. Tu scrii în panou, prin conectorul ARC, dar **omul hotărăște**: îi arăți ce e acolo, ce lipsește, ce propui, și salvezi doar după un „da” clar. Scopul nu e „un rând salvat”, ci un produs pe care clientul îl înțelege și îl cere în ofertă.
 
 Citește și:
@@ -66,6 +68,8 @@ Omul nu cunoaște panoul. Tu îl duci de la un pas la altul, îi spui de ce e ne
 
 Un tabel mic cu lucruri de același fel (toate finisajele noi, cu nume și culoare propuse) e tot o singură întrebare.
 
+**Verifică mesajul înainte să-l trimiți: câte semne de întrebare are?** Dacă sunt două, al doilea rămâne pentru mesajul următor. O listă numerotată de lămuriri („1. codul dublu, 2. culoarea, 3. prețul”) sunt trei mesaje, chiar dacă toate sunt din același pas. Întâi întrebi ce schimbă cele mai multe rânduri. Spui câte mai sunt: „Mai am 3 lucruri de lămurit, pe rând.”
+
 **După fiecare răspuns** spui într-o frază ce ai notat, apoi treci la următorul lucru. Dacă răspunsul nu e limpede sau contrazice documentul, întrebi din nou, cu alte cuvinte și cu un exemplu.
 
 **Nu există o limită de întrebări.** Conversația se încheie când toate rândurile de mai jos au un răspuns. Nu treci la probă cu ceva nelămurit pe care doar tu îl știi.
@@ -77,7 +81,7 @@ Un tabel mic cu lucruri de același fel (toate finisajele noi, cu nume și culoa
 | Finisajele noi | codul, numele în română | numele în engleză, culoarea, familia de culoare, dacă omul le-a verificat la producător |
 | Produsul | numele, colecția, tipul, descrierea | engleza, subtitlul, detaliile tehnice, cu ce se potrivește |
 | Codurile | codul, finisajul, ce e pe ramă | codul producătorului, prețul cu moneda, eticheta când două coduri au același finisaj |
-| Ce e ciudat în document | dubluri, coduri scoase din fabricație, finisaje fără explicație, texte ascunse | |
+| Ce e ciudat în document | dubluri, produse scoase din fabricație (vezi „Reguli”), finisaje fără explicație, texte ascunse | |
 
 - **Nu întreba ce scrie deja** în document sau în panou: spui ce ai găsit, iar omul corectează.
 - **Cu ce se potrivește propui tu**, nu ceri o listă: 2 până la 4 produse reale din `arc_panou`, puse pe site, fiecare cu motivul lui. „La priza Antica propun întrerupătorul Antica Toggle: aceeași ceramică albă, iar clientul le cere împreună. E bine?”
@@ -166,6 +170,9 @@ Condu omul de la 1 la 3, dar nu-l ține blocat la 3: spune „se poate pune pe s
 - **Prețul și disponibilitatea sunt interne**, nu apar pe site. Le pui doar dacă omul vrea.
 - **Aceeași combinație** (șablon, finisaj, posturi, module) la două coduri cere o **etichetă** (`label`) care le deosebește: „Pin”, „cu LED”.
 - **Același finisaj, alt aparat** (priză și întrerupător, ambele crom, în același produs): panoul salvează, dar pagina arată un singur buton pe finisaj, deci unul dintre coduri nu s-ar putea alege. Pune etichete la toate: „Crom, priză”, „Crom, întrerupător”, sau propune două produse.
+- **Scos din fabricație** („discontinued”, „fuori produzione”, „épuisé”, rând tăiat) înseamnă că producătorul nu îl mai face: ARC poate vinde ce are, dar nu îl mai poate comanda. Explici asta și propui să nu îl adaugi. Dacă omul îl vrea (mai are bucăți, clienții îl cer), codul primește `availability: "nu-se-mai-face"` și la `notes` ce scrie furnizorul, cu data: „Producătorul nu îl mai face din nov. 2026 (lista 2027).” Câte bucăți mai sunt scrii doar dacă ți le spune omul. În panou apare cu roșu „Nu se mai face”; pe site nu apare nimic.
+- **`warnings` în răspuns** (o culoare care nu seamănă cu familia ei, același cod de producător la două coduri): le arăți omului și le lămurești înainte de salvare, câte una.
+- **Culoarea piesei** (priza, maneta) nu se presupune: dacă documentul nu o spune, întrebi sau o lași goală și o treci la „de completat”.
 - **Celula goală nu șterge** nimic, iar o cerere de bază sau de produse repetată nu dublează nimic. După o întrerupere, trimite din nou aceeași cerere.
 - **Textele pentru site**: 1 până la 3 propoziții simple, cu diacritice, fără laude goale și fără jargon. Fără emoji, fără liniuța lungă (U+2014), fără săgeți; „›” pentru meniuri.
 

@@ -68,7 +68,7 @@ Reluarea e sigură. Verifici din nou codurile cu `arc_verifica_coduri`, spui câ
 ## Reguli pentru rânduri
 
 - **Celulă goală** = nu trimiți câmpul. Nu șterge nimic din panou. Nu trimite „-”, „n/a”, „0” ca valoare.
-- **Scoase din fabricație** („discontinued”, „fuori produzione”, „épuisé”, rând tăiat): nu se adaugă. Le numeri în raport. Dacă un astfel de cod există deja la noi, întrebi ce facem cu el.
+- **Scoase din fabricație** („discontinued”, „fuori produzione”, „épuisé”, rând tăiat): implicit nu se adaugă; le numeri în raport. Dacă omul le vrea sau codul există deja la noi, propui `availability: "nu-se-mai-face"` și `notes` cu ce scrie furnizorul (SKILL.md › „Reguli”).
 - **Prețul** cere monedă (`currency`): din titlul coloanei sau din antet. Dacă nu scrie nicăieri, întrebi. „1.250,00” e 1250; „1,250.00” e tot 1250: uită-te la mai multe rânduri înainte să hotărăști. „La cerere” = fără preț.
 - **Codurile sunt text**: `00210` nu e 210, iar `30.110.1` nu e o dată. Dacă Excelul a stricat codurile (1,2E+05), ceri fișierul original.
 - **Coloana cu codul furnizorului e `manufacturerCode`**, nu Codul ARC. Codul ARC îl compui după `codeExample` din `arc_panou` și confirmi regula o singură dată: „La Atelier Luxus, N12-120-BB devine al-n12-120-bb, ca la cele din panou. Păstrez regula?” Formele cunoscute sunt în [furnizori.md](furnizori.md).
@@ -87,7 +87,7 @@ Tabel inventat, după forma obișnuită (produsul „Aura” nu există):
 | A14-121-BL | Aura | Schuko socket, 1 gang | BL | | |
 | A14-100-BB | Aura | Toggle switch, 1 gang | BB | 104,00 | discontinued |
 
-Ce iese: un produs, 4 coduri. Ultimul rând nu se adaugă, iar A14-121-BL rămâne fără preț. Ce e la fel la toate stă o singură dată în `codeDefaults`; ce diferă, pe cod. O valoare de pe cod câștigă în fața celei din `codeDefaults`. Etichetele sunt puse pentru că același finisaj apare la două prize diferite.
+Ce iese: un produs, 4 coduri. Ultimul rând e scos din fabricație și nu se adaugă, iar A14-121-BL rămâne fără preț. Ce e la fel la toate stă o singură dată în `codeDefaults`; ce diferă, pe cod. O valoare de pe cod câștigă în fața celei din `codeDefaults`. Etichetele sunt puse pentru că același finisaj apare la două prize diferite.
 
 ```json arc_adauga_produse
 {

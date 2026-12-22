@@ -10,7 +10,7 @@
     {
       "name": "arc-switch",
       "source": "./plugins/arc-switch",
-      "description": "Planul clientului devine proiect și fișă; produsele noi ale furnizorilor, pregătite pentru panou."
+      "description": "Planul clientului devine proiect și fișă; produsele noi, adăugate în panou pas cu pas, cu probă și acord."
     }
   ]
 }

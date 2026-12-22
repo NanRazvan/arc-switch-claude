@@ -64,11 +64,16 @@ apoi `/mcp` › arc › **Authenticate**. Cere Claude Code actualizat.
 
 - **Cont individual (Pro, Max)**: în Claude, **Customize › Plugins › Add › Add marketplace › Add from a
   repository**, scrii `NanRazvan/arc-switch-claude`, apoi **Discover › ARC Switch › Add**.
-- **Team**: administratorul, din Organization settings › Plugins & skills › Marketplaces › Sync from GitHub ›
-  `NanRazvan/arc-switch-claude`, cu „Installed by default”.
+- **Team**: la fel, fiecare om în contul lui. Instalarea făcută de administrator pentru toți cere un repo privat, iar
+  acesta e public.
 - **Claude Code**: `/plugin marketplace add NanRazvan/arc-switch-claude`, apoi `/plugin install arc-switch@arc-switch`.
 
-Versiunile noi vin singure.
+**Versiunile noi nu vin singure.** Claude ține implicit versiunea instalată. Când apare una nouă, Claude îți spune în
+conversație și o iei așa:
+- **claude.ai și aplicația Claude**: Customize › Plugins › ARC Switch › **Update**. Dacă nu apare Update, îl ștergi și îl
+  adaugi din nou din Discover. Apoi începi o conversație nouă.
+- **Claude Code**: o singură dată, `/plugin` › Marketplaces › arc-switch › pornești actualizarea automată. Fără ea:
+  `/plugin marketplace update arc-switch`.
 
 ### 3. Încearcă
 
