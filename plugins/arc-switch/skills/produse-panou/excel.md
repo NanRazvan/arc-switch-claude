@@ -8,6 +8,8 @@ Pentru un Excel, un CSV sau orice listă lungă. Regulile din [SKILL.md](SKILL.m
 
 ## Pașii
 
+Mergi tot cu pași mici (SKILL.md › „Cum porți conversația”): fiecare tabel de mai jos e un mesaj al lui, cu motivul și o singură întrebare, nu toate odată.
+
 **1. Citește tot fișierul.** Toate foile, și cele ascunse. Spune ce ai găsit: „3 foi: Prețuri (340 de rânduri), Finisaje (12), Note (text)”. Celulele îmbinate (numele produsului scris o dată, valabil pentru rândurile de sub el) le completezi în jos, dar numai până la următorul nume.
 
 **2. Găsește rândul cu titluri.** De multe ori nu e primul: deasupra stau logo-ul, data, condițiile. E rândul după care coloanele au același fel de date. Rândurile de titlu din mijloc („EDGES COLLECTION”), subtotalurile și notele nu sunt coduri, dar pot spune colecția.
@@ -23,7 +25,7 @@ Pentru un Excel, un CSV sau orice listă lungă. Regulile din [SKILL.md](SKILL.m
 | List price EUR | prețul (`price`), moneda EUR | 89,00 |
 | Pcs/box | nu îl folosesc | 10 |
 
-Întrebări bune aici: „Prețul e fără TVA?”, „Vrei prețurile în panou? Sunt interne, nu apar pe site.”
+Întrebări bune aici, câte una pe mesaj: „Prețul e fără TVA?”, „Vrei prețurile în panou? Sunt interne, nu apar pe site.”
 
 **4. Brandurile, colecțiile și finisajele unice, întâi.** Scoate valorile diferite din coloanele lor și compară-le cu `arc_panou` (cu brandul). Ce lipsește pui **într-o singură listă**, cu propunerea ta, și ceri completarea dintr-o dată:
 

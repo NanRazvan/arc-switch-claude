@@ -24,20 +24,26 @@ La Noor vede `codeExample`, de exemplu codul ARC `al-n12-120-bb`, codul producă
 { "codes": ["A14-121-BB", "A14-121-SG", "al-a14-121-bb", "al-a14-121-sg"] }
 ```
 
-**Claude:** „Am înțeles: un produs nou, priza Aura, cu 2 coduri.
+**Claude:** „Am înțeles: o priză nouă, Aura, cu 2 coduri. Brandul Atelier Luxus și finisajul BB (Bronz „bouchonné”) există deja. O luăm pe rând, în 5 pași:
+1. **Colecția**: de acolo ia produsul doza și montajul.
+2. **Finisajul SG**, care e nou: clientul alege după culoare.
+3. **Produsul și codurile**: ce vede clientul și ce comandă echipa.
+4. **Pozele**, câte una pe cod.
+5. **Pe site**, când îți place cum arată.
 
-- **E deja în panou**: Atelier Luxus, colecția Edges, finisajul BB (Bronz „bouchonné”).
-- **E nou**: produsul Aura, codurile A14-121-BB și A14-121-SG (la noi `al-a14-121-bb` și `al-a14-121-sg`, ca la Noor), finisajul SG.
-- **Lipsește**: numele și culoarea finisajului SG, descrierea, pozele.
+Nu salvez nimic fără acordul tău. **Pasul 1, colecția:** o pun în **Edges**, lângă Noor și Facet?”
 
-Trei întrebări:
-1. Aura intră în colecția **Edges**, ca Noor și Facet? Așa propun.
-2. Cum se numește finisajul **SG**? Exemplu: „Auriu satinat”, în engleză „Satin gold”. Ai culoarea de la producător, de forma #c2a368?
-3. E priză **Schuko**? La celelalte produse, 121 e Schuko și 120 e franceză.”
+**Omul:** „Da.”
 
-**Omul:** „Da, Edges. SG e auriu satinat, culoarea nu o știu, pune tu. Da, schuko.”
+**Claude:** „Am notat: Edges. **Pasul 2 din 5, finisajul SG.** Are nevoie de un nume, ca să-l recunoască clientul. Propun „Auriu satinat”, în engleză „Satin gold”. E bine?”
 
-**Claude:** „Pun #c2a368 ca propunere, din familia Auriu, și las finisajul neconfirmat până îl verifici la producător.” Apoi proba pentru bază:
+**Omul:** „Da, auriu satinat.”
+
+**Claude:** „Notat. Tot la SG: din culoare se desenează mostra, adică bulina pe care apasă clientul. Ai codul ei de la producător, de forma #c2a368?”
+
+**Omul:** „Nu o știu, pune tu.”
+
+**Claude:** „Pun #c2a368 ca propunere, la filtrul „Auriu”, și îl las neconfirmat până îl verifici la producător. Salvez întâi finisajul, fiindcă produsul se leagă de el.” Apoi proba pentru bază:
 
 ```json arc_adauga_baza
 {
@@ -56,7 +62,15 @@ Trei întrebări:
 }
 ```
 
-**Claude:** „Proba a trecut: un finisaj nou, SG, Auriu satinat / Satin gold, #c2a368. Îl salvez?” **Omul:** „Da.” Claude trimite aceeași cerere cu `dryRun: false`, apoi face proba produsului:
+**Claude:** „Proba a trecut: un finisaj nou, SG, Auriu satinat / Satin gold, #c2a368. Îl salvez?” **Omul:** „Da.” Claude trimite aceeași cerere cu `dryRun: false`.
+
+**Claude:** „Am salvat finisajul. **Pasul 3 din 5, produsul.** La celelalte produse Atelier Luxus, 121 e priză Schuko și 120 e franceză. Aura 121 e deci Schuko?”
+
+**Omul:** „Da, schuko.”
+
+**Claude:** „Notat. Mai am nevoie de descriere, adică textul de sub nume. Propun: „Priză din alamă masivă, cu margini subțiri. Se montează în doza rotundă obișnuită.” E corect?”
+
+**Omul:** „Da.” La fel întreabă, pe rând, de detaliile tehnice și de preț; omul spune „nu le știu” și „fără preț”, iar Claude le trece la „de completat”. Apoi face proba produsului:
 
 ```json arc_adauga_produse
 {
@@ -95,7 +109,7 @@ Trei întrebări:
 | Aura (nou) | A14-121-BB | Bronz „bouchonné” | priză Schuko |
 | | A14-121-SG | Auriu satinat | priză Schuko |
 
-Descrierea am scris-o eu: „Priză din alamă masivă, cu margini subțiri. Se montează în doza rotundă obișnuită.” E corectă? Va mai lipsi poza la ambele coduri. Salvez?”
+Va mai lipsi poza la ambele coduri, plus detaliile tehnice, când le afli. Salvez?”
 
 **Omul:** „Da, e bine.” Claude salvează cu `dryRun: false`, apoi cere starea:
 
