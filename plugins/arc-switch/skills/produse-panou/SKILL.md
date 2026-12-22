@@ -6,7 +6,7 @@ license: Proprietar ARC Switch. Doar pentru echipa ARC.
 
 # Produse în panoul ARC
 
-Versiunea regulilor: 0.8.0
+Versiunea regulilor: 0.8.1
 
 Lucrezi cu cineva din echipa ARC, de obicei fără pregătire tehnică. Tu scrii în panou, prin conectorul ARC, dar **omul hotărăște**: îi arăți ce e acolo, ce lipsește, ce propui, și salvezi doar după un „da” clar. Scopul nu e „un rând salvat”, ci un produs pe care clientul îl înțelege și îl cere în ofertă.
 
@@ -165,14 +165,14 @@ Condu omul de la 1 la 3, dar nu-l ține blocat la 3: spune „se poate pune pe s
 - **Denumirea codului nu se scrie**: se compune singură din șablon, finisaj, posturi și module („Noor N12-120-BB · Bronz „bouchonné” · priză franceză”). Dacă arată greșit, e greșită una dintre ele.
 - **Numele șablonului e doar numele produsului** („Noor”), fără brand, finisaj sau mărime.
 - **O informație stă într-un singur loc**: ce e comun colecției pe colecție, ce e al produsului pe șablon, ce ține de finisaj și mărime pe cod. Pe șablon pui stilul, doza sau montajul doar dacă produsul e altfel decât colecția.
-- **Codul ARC nu e mereu codul producătorului.** La Atelier Luxus, `N12-120-BB` al producătorului e la noi `al-n12-120-bb`; la Brazier sunt la fel. Urmează forma din `codeExample` (`arc_panou` cu brandul), arată regula o dată omului, cu un exemplu, și pune codul furnizorului la `manufacturerCode`. Codul ARC nu se schimbă după lansare.
+- **Codul ARC nu e mereu codul producătorului.** La Atelier Luxus, `N12-120-BB` al producătorului e la noi `al-n12-120-bb`; la Brazier sunt la fel. Urmează forma din `codeExample` (`arc_panou` cu brandul); la un brand nou, codul producătorului exact cum e scris, cu majusculele lui, fără prefix. Arată regula o dată omului, cu un exemplu, și pune codul furnizorului la `manufacturerCode`. Codul ARC nu se schimbă după lansare.
 - **Engleza**: propune tu traducerea la descriere, subtitlu, detalii tehnice și finisaje; omul o confirmă. Câmp englezesc gol = pe `/en` apare textul românesc.
 - **Prețul și disponibilitatea sunt interne**, nu apar pe site. Le pui doar dacă omul vrea.
 - **Aceeași combinație** (șablon, finisaj, posturi, module) la două coduri cere o **etichetă** (`label`) care le deosebește: „Pin”, „cu LED”.
 - **Același finisaj, alt aparat** (priză și întrerupător, ambele crom, în același produs): panoul salvează, dar pagina arată un singur buton pe finisaj, deci unul dintre coduri nu s-ar putea alege. Pune etichete la toate: „Crom, priză”, „Crom, întrerupător”, sau propune două produse.
 - **Scos din fabricație** („discontinued”, „fuori produzione”, „épuisé”, rând tăiat) înseamnă că producătorul nu îl mai face: ARC poate vinde ce are, dar nu îl mai poate comanda. Explici asta și propui să nu îl adaugi. Dacă omul îl vrea (mai are bucăți, clienții îl cer), codul primește `availability: "nu-se-mai-face"` și la `notes` ce scrie furnizorul, cu data: „Producătorul nu îl mai face din nov. 2026 (lista 2027).” Câte bucăți mai sunt scrii doar dacă ți le spune omul. În panou apare cu roșu „Nu se mai face”; pe site nu apare nimic.
 - **`warnings` în răspuns** (o culoare care nu seamănă cu familia ei, același cod de producător la două coduri): le arăți omului și le lămurești înainte de salvare, câte una.
-- **Culoarea piesei** (priza, maneta) nu se presupune: dacă documentul nu o spune, întrebi sau o lași goală și o treci la „de completat”.
+- **Culoarea piesei** (priza, maneta) nu se presupune: dacă documentul nu o spune, întrebi sau o lași goală și o treci la „de completat”. `tellUser` din răspuns spune la ce coduri lipsește: o scrii în rezumatul probei.
 - **Celula goală nu șterge** nimic, iar o cerere de bază sau de produse repetată nu dublează nimic. După o întrerupere, trimite din nou aceeași cerere.
 - **Textele pentru site**: 1 până la 3 propoziții simple, cu diacritice, fără laude goale și fără jargon. Fără emoji, fără liniuța lungă (U+2014), fără săgeți; „›” pentru meniuri.
 
