@@ -1,7 +1,7 @@
 # ARC Switch pentru Claude
 
 Pluginul echipei ARC Switch. Cu el, Claude lucrează direct cu panoul site-ului ARC: citește catalogul, face fișa de
-proiect pentru un client și pregătește produsele noi de la furnizori.
+proiect pentru un client și adaugă produse noi, pas cu pas, cu acordul tău.
 
 Ai nevoie de un singur lucru: **un cont în panoul ARC, cu rol de editor sau admin**. Nu ai nevoie de chei, parole
 noi sau programe instalate.
@@ -16,7 +16,9 @@ română simplă, fără termeni tehnici.
 1. **Întreabă dacă are cont în panoul ARC** (editor sau admin). Dacă nu, să-i ceară lui Razvan un cont de editor; oferă-te
    să-i scrii mesajul. Fără cont nu se poate continua. Alt cont (Vercel, GitHub) nu îi trebuie.
 2. **Verifică ce e deja instalat.**
-   - Ai uneltele `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa`? Atunci conectorul e gata.
+   - Ai uneltele `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa` și, pentru produse, `arc_panou`,
+     `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`,
+     `arc_pune_pe_site`? Atunci conectorul e gata. Dacă ai doar primele patru, omul îl reconectează (vezi „Probleme”).
    - Ai skill-urile `arc-start`, `fisa-proiect`, `produse-panou`? Atunci pluginul e gata.
    - Dacă ambele sunt gata, sari la pasul 5.
 3. **Lipsește conectorul**: dă-i omului pașii din „Instalare › 1. Conectorul”, unul câte unul, și așteaptă să-ți
@@ -80,11 +82,23 @@ Conversație nouă, scrii: `Ce poți face pentru ARC?`. Claude verifică legătu
 | --- | --- | --- |
 | Faci fișa unui client | „Fă fișa pentru Popescu” + planul, schema sau poza | citește documentul, numără ramele și dozele, salvează proiectul ca ciornă în panou, dă linkul fișei |
 | Corectezi un proiect | „La ARC-0012 sunt 3 rame duble, nu 2” | modifică ciorna și verifică din nou |
-| Adaugi produse noi de la un furnizor | „Am primit produse noi de la Rond” + PDF, Excel sau poze | caută ce există deja, face tabelul gata de introdus și pașii în panou |
+| Adaugi produse noi de la un furnizor | „Am primit produse noi de la Rond” + PDF, listă sau mesaj | spune ce e deja în panou și ce lipsește, te întreabă pe rând, face o probă și salvează după „da” |
+| Imporți un Excel | „Am un Excel cu 300 de produse” + fișierul | potrivește coloanele, încearcă 2 sau 3 produse, apoi salvează pe bucăți și îți arată rândurile cu probleme |
+| Completezi un produs | „Ce mai lipsește la Noor?” | arată ce e completat și ce lipsește, cu exemple, și completează cu tine |
+| Adaugi finisaje, colecții, branduri, module | „Vectis are un finisaj nou, alamă periată” | le pune în bază și, la Vectis, în seriile din configurator |
+| Pui poze | „Am pozele pentru Noor” | din linkuri le pune direct; pentru fișiere îți dă pagina unde le tragi pe toate odată |
+| Pui un produs pe site | „Pune Noor pe site” | verifică să nu lipsească nimic obligatoriu și îl publică după „da” |
 | Afli ce e în catalog | „Ce finisaje are Vectis Round?” | răspunde din catalogul de pe site |
 
-Ce **nu** face Claude: nu trimite nimic clientului, nu pune produse pe site și nu scrie în catalog. Produsele le
-introduce omul în panou, după tabelul pregătit de Claude. Fișa o verifică omul înainte s-o trimită.
+**Tu hotărăști.** Înainte de orice salvare în catalog, Claude face o probă și îți arată ce s-ar schimba. Produsele noi
+stau ascunse până spui „pune pe site”. Ce e deja completat în panou nu se schimbă fără acordul tău.
+
+Ce **nu** face Claude:
+- nu trimite nimic clientului; fișa o verifică omul înainte s-o trimită;
+- nu șterge nimic: ștergerea se face din panou;
+- nu inventează coduri, culori sau prețuri;
+- nu poate prelua pozele trimise în conversație și nu citește fișiere DWG;
+- nu poate adăuga un modul cu un desen complet nou: pentru asta e nevoie de programator.
 
 ---
 
@@ -102,6 +116,7 @@ introduce omul în panou, după tabelul pregătit de Claude. Fișa o verifică o
 | --- | --- |
 | „Contul tău nu poate conecta Claude” | contul nu e editor sau admin: cere-i lui Razvan rolul |
 | Claude nu are uneltele `arc_…` | în conversație, butonul de unelte de sub caseta de scris › activează „ARC Switch” |
+| Claude nu are `arc_panou` sau `arc_adauga_produse` | conectorul e vechi: Settings › Connectors › ARC Switch › **Disconnect**, apoi **Connect**, și o conversație nouă |
 | Eroare de acces după o vreme | Settings › Connectors › ARC Switch › **Disconnect**, apoi **Connect** din nou |
 | „does not support dynamic client registration” (Claude Code) | actualizează Claude Code |
 | „Conectarea n-a mers” | pornește conectarea din nou din Claude; dacă se repetă, spune-i lui Razvan |
@@ -116,7 +131,7 @@ plugins/arc-switch/
   .claude-plugin/plugin.json           numele și versiunea pluginului
   skills/arc-start/SKILL.md            pornirea: verifică instalarea, întreabă omul ce vrea
   skills/fisa-proiect/                 planul clientului devine proiect și fișă (SKILL.md, tipare.md, vocabular.md)
-  skills/produse-panou/                produsele noi în panou (SKILL.md, campuri.md, furnizori.md)
+  skills/produse-panou/                produsele în panou (SKILL.md, exemple.md, excel.md, campuri.md, furnizori.md)
 ```
 
 Sursa stă în proiectul site-ului (folderul `claude/`); acest repo e copia publică din care Claude instalează

@@ -1,6 +1,6 @@
 ---
 name: arc-start
-description: Punctul de pornire pentru echipa ARC Switch în Claude. Folosește-l când cineva scrie "ce poți face pentru ARC", "ajută-mă cu panoul ARC", "cum încep", "am instalat ARC", îți dă linkul github.com/NanRazvan/arc-switch-claude, sau cere ceva despre ARC fără să fie clar ce vrea. Verifică dacă legătura cu panoul (conectorul ARC) merge, explică pe scurt ce se poate face și întreabă omul ce vrea, apoi trece la skill-ul potrivit (fisa-proiect sau produse-panou).
+description: Punctul de pornire pentru echipa ARC Switch în Claude. Folosește-l când cineva scrie "ce poți face pentru ARC", "ajută-mă cu panoul ARC", "cum încep", "am instalat ARC", îți dă linkul github.com/NanRazvan/arc-switch-claude, sau cere ceva despre ARC fără să fie clar ce vrea. Verifică dacă legătura cu panoul (conectorul ARC) merge, explică pe scurt ce se poate face (fișe de client, produse noi, import din Excel, ce lipsește la un produs) și întreabă omul ce vrea, apoi trece la skill-ul potrivit (fisa-proiect sau produse-panou).
 license: Proprietar ARC Switch. Doar pentru echipa ARC.
 ---
 
@@ -18,13 +18,17 @@ Pentru tot ce urmează, omul are nevoie de **un cont în panoul ARC, cu rol de e
 
 ## 1. Verifică legătura cu panoul
 
-Uită-te dacă ai uneltele `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa`.
+Uită-te dacă ai uneltele ARC:
+- pentru clienți: `arc_catalog`, `arc_cauta`, `arc_salveaza_proiect`, `arc_fisa`;
+- pentru produse: `arc_panou`, `arc_produs_stare`, `arc_verifica_coduri`, `arc_adauga_baza`, `arc_adauga_produse`, `arc_adauga_poze`, `arc_pune_pe_site`.
 
-- **Le ai**: cheamă `arc_catalog`. Dacă răspunde, legătura merge; reține brandurile și seriile Vectis pentru restul conversației.
+Apoi:
+- **Le ai**: cheamă `arc_panou` dacă omul vrea produse, altfel `arc_catalog`. Dacă răspunde, legătura merge; reține brandurile pentru restul conversației.
+- **Ai doar uneltele pentru clienți**: legătura e veche. Spune-i omului: Settings › Connectors › ARC Switch › Disconnect, apoi Connect, și o conversație nouă.
 - **Nu le ai**: legătura nu e instalată sau e oprită în conversația asta. Întreabă omul dacă a adăugat conectorul „ARC Switch”:
   - **nu**: dă-i pașii de mai jos, unul câte unul, și așteaptă să spună „gata”;
   - **da**: spune-i să deschidă butonul de unelte de sub caseta de scris și să activeze „ARC Switch”, apoi să înceapă o conversație nouă.
-- **`arc_catalog` dă eroare de acces**: login-ul a expirat sau contul nu are drepturi. Spune-i: Settings › Connectors › ARC Switch › Disconnect, apoi Connect și login din nou; dacă pagina spune „Contul tău nu poate conecta Claude”, îi trebuie rol de editor de la Razvan.
+- **Unealta dă eroare de acces**: login-ul a expirat sau contul nu are drepturi. Spune-i: Settings › Connectors › ARC Switch › Disconnect, apoi Connect și login din nou; dacă pagina spune „Contul tău nu poate conecta Claude”, îi trebuie rol de editor de la Razvan.
 
 Tu nu poți adăuga conectorul și nu ceri parole sau chei în conversație: loginul se face în pagina panoului.
 
@@ -37,13 +41,15 @@ Pe planul Team, conectorul îl adaugă administratorul; omul apasă doar **Conne
 
 ## 2. Spune ce poți face și întreabă
 
-Când legătura merge, un mesaj scurt, de forma:
+Când legătura merge, un mesaj scurt, cu numărul de branduri primit de la unealtă, de forma:
 
 > Sunt conectat la panoul ARC (6 branduri, configuratorul Vectis). Te pot ajuta să:
 > 1. faci **fișa unui client**: îmi trimiți planul, schema sau poza, eu număr ramele și dozele și salvez proiectul;
 > 2. **corectezi un proiect** deja salvat;
-> 3. pregătești **produse noi de la un furnizor** pentru panou: îmi dai lista, PDF-ul sau pozele, eu fac tabelul și pașii;
-> 4. afli ce e **în catalog** (finisaje, serii, coduri).
+> 3. adaugi **produse noi**: îmi dai lista, PDF-ul sau un mesaj, îți spun ce e deja în panou și ce lipsește, apoi le salvez cu acordul tău;
+> 4. **imporți un Excel** cu produse, pe bucăți, cu verificare;
+> 5. vezi **ce mai lipsește la un produs** și îl duci până pe site;
+> 6. afli ce e **în catalog** (finisaje, serii, coduri).
 >
 > Ce vrei să facem?
 
@@ -54,11 +60,14 @@ Dacă omul a trimis deja un fișier sau a spus ce vrea, nu mai întreba: treci d
 | Omul vrea | Folosește |
 | --- | --- |
 | fișa unui client, un plan, o schemă, „câte rame”, un proiect de corectat | skill-ul `fisa-proiect` |
-| produse noi, finisaje noi, o listă sau un catalog de la furnizor | skill-ul `produse-panou` |
-| o întrebare despre catalog | `arc_cauta` (produse fixe) sau ce ai din `arc_catalog` (Vectis); răspunde scurt |
+| produse, finisaje, colecții sau branduri noi, un Excel, o listă sau un catalog de la furnizor, poze de produse, „ce mai lipsește la …”, „pune pe site” | skill-ul `produse-panou` |
+| o întrebare despre catalog | `arc_cauta` (produse fixe de pe site), `arc_catalog` (Vectis) sau `arc_panou` (și ce e ascuns); răspunde scurt și spune dacă e ascuns |
 
 ## Ce nu faci
 
-- Nu trimiți nimic clientului; nu pui produse pe site; nu scrii în catalog (uneltele nu pot). Pregătești, verifici, omul decide.
+- Nu trimiți nimic clientului.
+- Nu scrii în catalog fără probă și fără un „da” clar; nu pui un produs pe site fără un „da” separat, pentru acel produs.
+- Nu ștergi nimic: ștergerea se face doar din panou.
+- Pozele din conversație nu trec prin conector: dai linkul paginii unde le trage omul.
 - Nu spui că ai salvat ceva dacă unealta n-a confirmat.
 - Fără liniuță lungă (U+2014) și fără săgeți în texte; folosește virgulă, punct, două puncte sau „›” pentru meniuri.

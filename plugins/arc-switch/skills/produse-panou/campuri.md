@@ -1,117 +1,211 @@
-# Câmpurile panoului, pentru produse
+# Câmpurile, cu numele lor în unelte
 
-Etichetele de pe ecran (în română), cu numele din cod între paranteze, ca să le poți căuta în panou sau să vorbești cu Razvan. „Obligatoriu” = panoul nu salvează fără el. „Automat” = nu se scrie de mână.
+Prima coloană: eticheta din panou, pe care o folosești cu omul. A doua: numele din cererea uneltei. „Obligatoriu” = panoul nu salvează fără el. „Automat” = nu se scrie. „Doar în panou” = nu trece prin Claude.
 
-Când se schimbă câmpurile în panou (`payload/collections/catalog/`, `payload/collections/taxonomy/`, `payload/families/`, `payload/lib/generate-product.ts`), se actualizează și fișierul acesta.
+Textele cu două limbi se scriu `{ "ro": "…", "en": "…" }`. Legăturile (colecție, stil, modul …) se scriu cu slug-ul sau numele din `arc_panou`; slug-ul e mai sigur. Listele de mai jos sunt cele de acum: `arc_panou` are mereu varianta la zi.
 
-## Brand (Branduri și colecții › Branduri)
+Când se schimbă câmpurile (`lib/mcp/products/schemas.ts`, `payload/collections/catalog/`, `payload/collections/taxonomy/`, `payload/families/`), se actualizează și fișierul acesta.
 
-| Câmp | Ce scrii |
-|---|---|
-| Nume (`name`) | obligatoriu, ex. „Atelier Luxus” |
-| Cod (în adresă) (`slug`) | se scrie singur din nume, ex. `atelier-luxus`; nu se schimbă după lansare |
-| Țara (`country`), Site producător (`website`) | RO și EN pentru țară |
-| Tip de produse (`pattern`) | obligatoriu: Configurabil (ramă + module), Variante (același produs, mai multe finisaje), Cod fix (un cod = un produs), Sistem smart |
-| O frază (`tagline`), Povestea (`story`), Puncte forte (`highlights`) | RO și EN |
-| Poze: Poza principală (`image`), Pagina brandului (`gallery`) | |
-| Pe site (`onSite`) | bifat implicit |
+# Baza: `arc_adauga_baza`
 
-## Colecție (Branduri și colecții › Colecții)
+Fiecare rând din `items` are `kind`. Ce e nou cere câmpurile obligatorii; la ce există trimiți doar ce completezi.
 
-| Câmp | Ce scrii |
-|---|---|
-| Nume (`name`) | obligatoriu, ex. „Edges” |
-| Brand (`brand`) | obligatoriu |
-| Adresă (`slug`) | gol = automat `brand-nume` |
-| Familie de produse (`family`) | obligatoriu: Aparataj electric, Tastatură smart, Doză de pardoseală, Iluminat și accesorii, Baterie de baie. Decide ce detalii au codurile; nu se mai schimbă cât colecția are coduri |
-| Configurabilă (`configurable`) | doar ramele modulare (Vectis) |
-| Stiluri, Materiale (filtru), Potrivit pentru (camere) | șabloanele le moștenesc |
-| Descriere (`description`) | notă pentru echipă, NU apare pe site |
-| Date tehnice: Doze (`wallBoxes`), Montaj (`mountings`), Clasic sau smart (`classicSmart`) | doza: rotundă (germană), modulară (italiană), specială; montaj: încastrat, aplicat, pardoseală, blat, accesorii |
-| Date tehnice: texte (`functionsSummary`, `materialsSummary`, `techData`) | RO și EN |
-| Pe site (`onSite`) | bifat implicit; o colecție nouă se poate lăsa debifată până e gata |
+## Brand (`kind: "brand"`)
 
-## Finisaj (Baza › Finisaje)
-
-| Câmp | Ce scrii |
-|---|---|
-| Brand (`brand`) | obligatoriu; finisajele sunt pe brand (același „Alb mat” la două branduri = două finisaje) |
-| Cod (`code`) | obligatoriu: codul producătorului (ex. BB, OR) sau al nostru (ex. `periat-auriu`) |
-| Cheie (`key`) | automat: `brand/cod`, unică |
-| Nume (`name`) | obligatoriu, RO și EN |
-| Familie de culoare (filtru) (`filterColor`) | obligatorie dacă e „Nume confirmat”; ex. Auriu |
-| Grup (`group`) | De bază (mat), Periat, Efect / patină, RAL / NCS, Metal |
-| Aspect (`finishType`) | Mat, Lucios, Periat, Patinat, Texturat, RAL / NCS |
-| Culoare (`hex`) | #rrggbb; obligatorie dacă e „Nume confirmat”; din ea se desenează mostra |
-| Mostră (`swatch`), Textură (`texture`) | poze, opționale |
-| Notă pentru client (`note`) | ex. „Lucrat manual, fiecare ramă e ușor diferită.” |
-| Nume confirmat (`confirmed`) | după verificare în catalogul producătorului |
-
-## Ecranul „Produs nou” (`/admin/produs-nou`)
-
-Butonul „+ Produs nou (cu codurile lui)” deasupra tabelului Catalog › Șabloane de produs. Creează șablonul și toate codurile într-o singură operație (toate sau niciunul).
-
-| Pas | Ce cere |
-|---|---|
-| 1 Produsul | Colecția (obligatoriu, grupate pe brand), Nume (obligatoriu; dedesubt apare adresa `/products/<nume>`), Nume în engleză (opțional), Tip de produs (bife), Descriere pentru site (doar română) |
-| 2 Variantele | Finisaje (doar ale brandului colecției); la aparataj electric și Mărimi (posturi 1–5) și Orientare (una pentru toate codurile) |
-| 3 Codurile | un rând pe combinație: Se creează (bifă), Variantă, Cod ARC (propus automat: `nume-[Np-]codfinisaj`, editabil), Cod producător |
-
-Ce face singur: șablonul **ascuns** (`onSite: false`), codurile de tip „Produs” cu finisajul și, la aparataj electric, posturile și orientarea; denumirile o dată la final. Ce NU face: descrierea în engleză, pozele, modulele de pe ramă, detaliile tehnice, eticheta, prețul. Refuză dacă un cod există deja (și în coș) sau apare de două ori.
-
-Adresa: generatorul o face din nume (`noor`), dar șabloanele existente au forma `brand-nume` (`atelier-luxus-noor`). Recomandat: aceeași formă; schimb-o pe șablon, câmpul „Adresă (în link)”, înainte să-l pui pe site.
-
-## Șablon de produs (Catalog › Șabloane de produs)
-
-| Tab | Câmp | Ce scrii |
+| Câmp | În unealtă | Exemplu bun |
 |---|---|---|
-| Despre produs | Nume (`name`) | obligatoriu în română; gol în engleză = ca în română |
-| | Colecție (`collection`) | obligatoriu |
-| | Cod șablon (producător) (`modelCode`) | ex. N12 (Noor), BZ1001 (Manhattan); ajută la denumire (nu repetă codul) |
-| | Adresă (în link) (`slug`) | unică; doar litere mici, cifre, „-” |
-| | Descriere pentru site (`description`) | 1–3 propoziții simple, RO și EN |
-| | Stiluri, Camere, Materiale, Montaj, Doze, Clasic sau smart | gol = ca la colecție (apare „Moștenit de la colecția …”); completezi doar dacă produsul e altfel |
-| | Se potrivește cu (`related`) | alte șabloane de propus alături |
-| Poze | Poza principală (card) (`image`) | rezerva paginii când codurile n-au poze |
-| | În realitate (galerie) (`gallery`) | poze de ambient și detalii; gol = pozele brandului |
-| În catalog | Card în plus (`extraCards`) | încă un card al aceluiași produs, pe alt cod |
-| Produse și legături | Coduri produse, Serii configurabile, Atenționări | liste, doar de citit; de aici deschizi fiecare cod |
-| Pagina de produs | Subtitlu (`subtitle`) | RO și EN, ex. „priză din alamă masivă” |
-| | Ce alege clientul (`variantLabel`) | ex. „Finisaj”, „Standard priză” |
-| | Tip de produs (`productTypes`) | Întrerupătoare, Variatoare, Prize, Internet / TV / USB, Rame, Tastaturi smart, Prize în pardoseală, Iluminat & accesorii, Montaj. „Rame” schimbă denumirea codurilor fără module în „ramă dublă” etc. |
-| | Familii de culoare (filtru) (`filterColors`) | gol = din finisajele codurilor |
-| | Disponibilitate (intern) (`availability`), Demonstrativ (`demo`) | interne, nu apar pe site |
-| | Detalii tehnice (`specs`) | perechi „Ce” / „Cum”, RO și EN, ex. „Material” / „Alamă masivă” |
-| | Desenul (`illustration`) | formă, ce e pe placă, culori; doar când nu avem poze |
-| | Casă inteligentă (`smart`) | doar tastaturi smart: Sisteme (KNX, Qbus, 230V), Număr de taste, Configuratorul producătorului (link) |
-| Intern | Observații interne (`notes`) | nu apar pe site |
-| dreapta | Pe site (`onSite`) | plus caseta care spune dacă apare și de ce nu |
+| Nume, obligatoriu | `name` | „Atelier Luxus” |
+| Cod (în adresă) | `slug` | automat din nume: `atelier-luxus`; nu se schimbă după lansare |
+| Tip de produse | `pattern` | `variante` (implicit): același produs, mai multe finisaje; `cod-fix`: un cod = un produs; `configurabil`: ramă + module; `sistem-smart` |
+| Țara | `country` | „Belgia” / „Belgium” |
+| Site producător | `website` | adresa întreagă, cu https |
+| O frază (pe carduri) | `tagline` | „Prize și întrerupătoare din alamă masivă.” |
+| Povestea | `story` | 2 sau 3 propoziții: cine sunt, ce fac, din ce |
+| Puncte forte | `highlights` | „Alamă masivă”, „Finisat de mână” |
+| Poza principală | `arc_adauga_poze`, `target: "brand"` | o poză de ambient |
+| Pagina brandului, banda | doar în panou | |
 
-## Cod produs (Catalog › Coduri produse)
+## Colecție (`kind: "colectie"`)
 
-| Tab | Câmp | Ce scrii |
+| Câmp | În unealtă | Exemplu bun |
 |---|---|---|
-| Produs | Cod ARC (`code`) | obligatoriu, unic; nu se schimbă după lansare |
-| | Cod producător (`manufacturerCode`) | ex. N12-120-BB; apare în detaliile tehnice și în cererea de ofertă |
-| | Tip (`kind`) | aproape mereu „Produs”; Vectis fotografiat: „Ramă configurată”; restul (ramă, mecanism, manetă, accesoriu) sunt componente |
-| | Denumire (`title`) + Automată (`autoTitle`) | AUTOMAT; „Automată” rămâne bifată |
-| | Eticheta pe pagina produsului (`label`) | gol = numele finisajului; obligatorie în practică când două coduri au aceeași combinație |
-| | Șablon de produs (`template`) | gol = cod „Fără șablon”, nu apare pe site |
-| | Finisaj (`finish`) | doar finisajele brandului |
-| | Detalii (`attributes`), după familia colecției | Aparataj electric: Posturi (1–8), Orientare (H / V), Margine (dreaptă / teșită), Ce e pe ramă (Modul, Culoare piesă, Câte, Variantă din cod, ex. C, K, R, LT). Tastatură smart: Taste, Sisteme, Iluminată. Doză de pardoseală: câte prize. Baterie baie: înălțime, mâner, formă, cristale. Iluminat: felul |
-| | Poză (`image`) | fără ea codul nu apare pe site |
-| Preț și stoc | Preț de listă (fără TVA), Monedă (EUR / RON), Disponibilitate | interne, nu apar pe site |
-| | Verificat (`verified`) | după ce totul corespunde piesei reale |
-| | Observații Cătălin (`notes`) | |
-| Intern | Observații (noi) (`internalNotes`) | |
-| | Brand, Colecție, Familie | AUTOMAT, din șablon |
+| Brand, obligatoriu | `brand` | `atelier-luxus` |
+| Nume, obligatoriu | `name` | „Edges”, fără brand |
+| Adresă | `slug` | automat `brand-nume`: `atelier-luxus-edges` |
+| Familie de produse, obligatoriu la una nouă | `family` | `electric` (prize, întrerupătoare, rame), `smart-keypad`, `floor-box`, `lighting`, `bath-tap`. Decide ce detalii au codurile; nu se mai schimbă cât colecția are coduri |
+| Configurabilă | `configurable` | `true` doar la rame compuse de client (Vectis) |
+| Stiluri | `styles` | `minimal`, `lux`, `colorat`, `retro`, `industrial`, `smart` |
+| Materiale | `materials` | `alama`, `aluminiu`, `portelan`, `ceramica`, `plastic`, `sticla`, `lemn`, `piatra`, `otel` |
+| Potrivit pentru (camere) | `rooms` | `living`, `dormitor`, `baie`, `bucatarie`, `hol` |
+| Doze | `wallBoxes` | `rotunda-germana` (cea obișnuită la noi), `modulara-italiana`, `speciala` |
+| Montaj | `mountings` | `incastrat`, `aparent`, `pardoseala`, `blat`, `accesoriu` |
+| Clasic sau smart | `classicSmart` | `clasic`, `smart` |
+| Descriere | `description` | 1 sau 2 propoziții |
+| Variante și funcții | `functionsSummary` | „Prize, întrerupătoare cu manetă, butoane, USB” |
+| Materiale și finisaje | `materialsSummary` | „Alamă masivă, 18 finisaje” |
+| Date tehnice și compatibilitate | `techData` | „Doză rotundă Ø60, adâncime minimă 40 mm” |
+| Prioritate, zona de preț, note interne | doar în panou | |
 
-Când apare un cod pe site: bifat „Pe site”, are poză, are șablon, iar șablonul, colecția și brandul sunt pe site și nimic nu e în coș.
+Produsele moștenesc de la colecție stilurile, materialele, camerele, montajul, dozele și „clasic sau smart”. Completează-le bine aici și nu le mai repeți.
 
-## Modul (Baza › Module) și Culoare piesă (Baza › Culori piese)
+## Finisaj (`kind: "finisaj"`)
 
-Doar pentru aparataj electric. Modulul: numele (RO și EN), Tip de produs, Cum se desenează (doar desenele pe care le știe site-ul: manetă, clapetă, buton, variator, priză, internet, TV, USB, modul, capac …; un desen nou cere programator), Standard priză, Substantiv feminin (pentru denumire: „manetă aurie”, „buton auriu”). Culoarea piesei: numele, Forma la feminin, Familie de culoare, Metalic.
+| Câmp | În unealtă | Exemplu bun |
+|---|---|---|
+| Brand, obligatoriu | `brand` | finisajele sunt pe brand: „Alb” la două branduri = două finisaje |
+| Cod, obligatoriu | `code` | codul producătorului (`BB`) sau al nostru (`periat-auriu`) |
+| Nume, română obligatoriu | `name` | „Alamă periată” / „Brushed brass” |
+| Culoare | `hex` | `#e9c174`, mereu 6 cifre; din ea se desenează mostra |
+| Familie de culoare (filtru) | `filterColor` | `alb`, `negru`, `gri`, `bej`, `auriu`, `cupru`, `bronz`, `argintiu`, `maro`, `colorat` |
+| Grup | `group` | `baza` (mat), `periat`, `efect` (patină, de mână), `ral-ncs`, `metal` |
+| Aspect | `finishType` | `mat`, `lucios`, `periat`, `patinat`, `texturat`, `ral-ncs` |
+| Notă pentru client | `note` | „Lucrat manual, fiecare ramă e ușor diferită.” |
+| Nume confirmat | `confirmed` | `true` doar când omul a verificat la producător; atunci sunt obligatorii și `hex`, și `filterColor` |
+| Mostră | `arc_adauga_poze`, `target: "finisaj"` | cheia: `atelier-luxus/BB` |
+| Textură (desen ramă) | doar în panou | |
 
-## Poză (Pagini site › Poze)
+## Modul (`kind: "modul"`), doar la aparataj electric
 
-JPG, PNG, WebP, AVIF. Se încarcă direct din câmpul de poză al formularului (trage fișierul) sau aici. „Ce se vede în poză” (`alt`): o frază, RO și EN. Înlocuiești fișierul aici și se schimbă peste tot unde e folosit.
+| Câmp | În unealtă | Exemplu bun |
+|---|---|---|
+| Nume, obligatoriu | `name` | „Priză Schuko (F)” / „Schuko socket (F)” |
+| Adresă | `slug` | automat din nume |
+| Tip de produs, obligatoriu | `productType` | `prize` |
+| Cum se desenează, obligatoriu | `drawing` | `maneta`, `maneta-dubla`, `clapeta`, `buton`, `buton-patrat`, `buton-rotund`, `buton-dot`, `variator`, `priza`, `rj45`, `tv`, `usb`, `modul` (generic), `capac` |
+| Standard priză | `socket` | `F` (Schuko, România), `E` (franceză), `G` (britanică), `J` (elvețiană / italiană) |
+| Substantiv feminin | `feminine` | `true` la „manetă”, „priză” (dă „priză neagră”); `false` la „buton” |
+| Explicație pentru client | `hint` | „Aprinzi aceeași lumină din două locuri” |
+| Cod în linkul configuratorului | `configCode` | `cap-scara`; doar dacă se alege în configurator; nu se mai schimbă |
+| Manete / clape | `levers` | `"0"`, `"1"`, `"2"` (text) |
+| Cum comută | `switchType` | `simplu`, `dublu`, `cap-scara`, `cruce`, `trei-pozitii`, `sonerie`, `jaluzele`, `buton` |
+| Mufe | `dataPorts` | `rj45-5e`, `rj45-6`, `tv`, `sat`, `hdmi`, `rj11`, `usb-a`, `usb-c`, `usb-ac` |
+| Protecție | `ipRating` | „IP44” |
+
+Un desen care nu e în listă cere programator. Până atunci merge desenul `modul`, generic, dacă omul e de acord.
+
+## Culoare de piesă (`kind: "culoare-piesa"`)
+
+Culoarea manetei sau a inserției de priză, nu a ramei.
+
+| Câmp | În unealtă | Exemplu bun |
+|---|---|---|
+| Nume, obligatoriu | `name` | „Auriu” / „Gold” |
+| Adresă | `slug` | automat din nume |
+| Forma la feminin | `nameFem` | „Aurie”, pentru „manetă aurie” |
+| Culoare, obligatoriu | `hex` | `#b89a62` |
+| Familie de culoare, obligatoriu | `filterColor` | `auriu` |
+| Metalic | `metal` | `true` la auriu, crom |
+
+## Rând într-o listă (`kind: "lista"`)
+
+`list` e una dintre: `product-types`, `filter-colors`, `styles`, `materials`, `rooms`, `wall-boxes`, `mountings`, `classic-smart`. `name` obligatoriu, `slug` automat. `hint` (o explicație scurtă) merge la `product-types`, `styles`, `wall-boxes`, `mountings`, `classic-smart`. `hex` doar la `filter-colors`, unde e obligatoriu.
+
+Listele sunt filtrele site-ului: un rând nou apare acolo când are produse. Folosește întâi ce există și adaugă doar dacă omul e sigur că nimic nu se potrivește.
+
+```json arc_adauga_baza
+{
+  "dryRun": true,
+  "items": [{ "kind": "lista", "list": "materials", "name": { "ro": "Beton", "en": "Concrete" } }]
+}
+```
+
+## Serie configurabilă (`kind: "serie"`)
+
+La o serie existentă trimiți numele, `slug` și ce se adaugă. `frameFinishes`, `modules`, `leverColors` și `socketColors` **se adaugă** la cele de acum; scoaterea unui rând se face în panou.
+
+| Câmp | În unealtă | Exemplu bun |
+|---|---|---|
+| Nume, obligatoriu | `name` | „Round” |
+| Adresă | `slug` | `vectis-round` |
+| Șablon, obligatoriu la una nouă | `template` | `vectis-round` |
+| Cum aprinzi lumina, obligatoriu la una nouă | `actuation` | `maneta`, `clapeta`, `buton`, `rotativ`, `tactil` |
+| Formă, obligatoriu la una nouă | `shape` | `rotunda`, `patrata`, `colturi-rotunjite`, `capsula`, `dreptunghiulara` |
+| Orientări, obligatoriu la una nouă | `orientations` | `["orizontal", "vertical"]` |
+| Posturi, minim și maxim | `gangsMin`, `gangsMax` | 1 și 5 |
+| Un post, între doze (mm), obligatorii la una nouă | `moduleMm`, `pitchMm` | din fișa tehnică, ex. 80 și 71 |
+| Grosime, rază colț (mm), capete rotunde | `thicknessMm`, `cornerMm`, `cornerFull` | din fișa tehnică |
+| Lungimea reală pe posturi (mm) | `framesMm` | câte una pentru fiecare număr de posturi, sau niciuna |
+| Adâncime doză | `boxDepth` | „43–61 mm” |
+| Dimensiuni de confirmat | `sizesApprox` | `true` dacă nu sunt din fișa tehnică |
+| Finisaje ramă, obligatoriu la una nouă | `frameFinishes` | codurile: `["periat-auriu", "negru"]` |
+| Ce se poate pune pe ramă, obligatoriu la una nouă | `modules` | slug-urile modulelor care au `configCode`: `["intrerupator-simplu", "priza-f"]` |
+| Culori manetă, culori capac priză | `leverColors`, `socketColors` | `[{ "color": "auriu" }]`; `hex` doar dacă nuanța diferă la seria asta |
+
+O serie nouă se face împreună cu Razvan și se pune pe site din panou.
+
+# Produse: `arc_adauga_produse`
+
+## Șablon (un rând din `products`)
+
+| Câmp | În unealtă | Exemplu bun |
+|---|---|---|
+| Colecție, obligatoriu | `collection` (și `brand`, dacă numele se repetă) | `atelier-luxus-edges` |
+| Nume, obligatoriu | `name` | „Noor”, nu „Noor priză bronz” |
+| Nume în engleză | `nameEn` | gol la nume proprii; „Reading lamp” la „Lampă de citit” |
+| Adresă (în link) | `slug` | automat `brand-nume`: `atelier-luxus-noor`; trimite-l mereu la un produs existent |
+| Cod șablon (producător) | `modelCode` | `N12` |
+| Descriere pentru site | `description` | „Priză din alamă masivă, turnată și finisată de mână. Fiecare piesă e unică.” |
+| Subtitlu | `subtitle` | „priză din alamă masivă” / „solid brass socket”: literă mică, fără punct |
+| Ce alege clientul | `variantLabel` | „Finisaj”, „Standard priză”, „Capac” |
+| Tip de produs | `productTypes` | `intrerupatoare`, `variatoare`, `prize`, `date-media`, `rame`, `tastaturi-smart`, `pardoseala`, `iluminat`, `montaj`. La `rame`, codurile fără module se numesc „ramă dublă” |
+| Detalii tehnice | `specs` | Material: Alamă masivă; Montaj: Îngropat, doză standard; Curent: 16 A / 250 V |
+| Stiluri, camere, materiale, montaj, doze, clasic sau smart | `styles`, `rooms`, `materials`, `mountings`, `wallBoxes`, `classicSmart` | gol = ca la colecție; doar dacă produsul e altfel |
+| Casă inteligentă | `smart` | doar tastaturi: `{ "protocols": ["knx"], "keys": "2, 4, 6, 8" }`, plus `externalConfigurator`, linkul configuratorului producătorului |
+| Observații interne | `notes` | „Prețul nou vine în ianuarie.” Nu apar pe site |
+| Poza principală | `arc_adauga_poze`, `target: "produs"` | rezerva paginii |
+| În realitate (galerie) | `arc_adauga_poze`, `target: "galerie"` | piesa montată, într-o cameră |
+| Pe site | `arc_pune_pe_site` | |
+| Se potrivește cu, carduri în plus, desenul, familii de culoare | doar în panou | |
+
+O descriere bună spune ce e, din ce e făcut și la ce folosește. Slab: „Un produs premium de excepție, pentru cei mai exigenți clienți.”
+
+## Cod (un rând din `codes`)
+
+`codeDefaults` primește câmpurile care sunt la fel la toate codurile: detaliile, `finish`, `kind`, `currency`, `availability`. O valoare de pe cod câștigă.
+
+| Câmp | În unealtă | Exemplu bun |
+|---|---|---|
+| Cod ARC, obligatoriu | `code` | `al-n12-120-bb`: unic, în forma codurilor existente la brand, nu se schimbă după lansare |
+| Cod producător | `manufacturerCode` | `N12-120-BB`: exact ca la furnizor |
+| Finisaj | `finish` | `BB` |
+| Eticheta pe pagina produsului | `label` | gol = numele finisajului; „Pin”, „Franceză (E)” când diferă altceva |
+| Tip | `kind` | `produs` (implicit); `rama-configurata` = ramă Vectis fotografiată; `rama`, `mecanism`, `maneta`, `accesoriu` = componente |
+| Preț de listă, fără TVA | `price` | `89`, împreună cu moneda; intern |
+| Monedă | `currency` | `EUR` sau `RON` |
+| Disponibilitate | `availability` | `stoc`, `la-comanda`, `nu-se-mai-face`; intern |
+| Observații | `notes` | interne |
+| Poză | `arc_adauga_poze`, `target: "cod"` | fără ea codul nu apare pe site |
+| Denumire | automat | din șablon, finisaj, posturi și module |
+| Brand, colecție, familie | automat | din șablon |
+| Verificat | `verified` | `true` doar dacă omul a comparat codul cu piesa reală |
+| Pe site (la un singur cod) | `onSite` | `false` ascunde doar codul acesta; la cererea omului |
+
+Detaliile depind de familia colecției și nu se amestecă: `posts` la o doză de pardoseală e refuzat.
+
+| Familia | Câmpuri | Exemplu bun |
+|---|---|---|
+| Aparataj electric | `posts` (1 până la 8), `orientation` (`H`, `V`), `edge` (`dreapta`, `tesita`), `devices` | 2 posturi, orizontal, manetă aurie + priză neagră |
+| în `devices` | `module`, `color` (culoarea piesei), `qty`, `variant` (litera din codul producătorului: C, K, R, LT) | `{ "module": "maneta", "variant": "LT" }` |
+| Tastatură smart | `keys`, `protocols` (`knx`, `qbus`, `230v`), `backlight` | 4 taste, KNX, iluminată |
+| Doză de pardoseală | `outlets` | 2 |
+| Iluminat și accesorii | `lightingKind` | `lampa`, `cablu`, `rozeta`, `altele` |
+| Baterie de baie | `height` (`standard`, `high`), `handle` (`sus`, `lateral`, `fara`), `shape` (`rotunda`, `patrata`), `crystals` | înaltă, mâner lateral, rotundă |
+
+La un cod electric nou fără `posts` și `orientation`, se pun singure 1 și orizontal.
+
+Un cod apare pe site când are poză, e bifat „Pe site” (implicit da) și e pe un șablon pus pe site, cu colecția și brandul la fel.
+
+# Poze: `arc_adauga_poze`
+
+| Câmp | Ce pui |
+|---|---|
+| `url` | link https direct spre poză sau link Google Drive public |
+| `target` | `cod`, `produs` (poza principală), `galerie` („în realitate”), `brand`, `finisaj` (mostra) |
+| `key` | la `cod`: Codul ARC exact; la `produs` și `galerie`: adresa șablonului; la `brand`: adresa brandului; la `finisaj`: `brand/COD` |
+| `alt` | ce se vede, RO (obligatoriu) și EN: „Priză Noor din alamă, din față” / „Noor brass socket, front view” |
+
+O poză are cel mult 25 MB. Una deja pusă se înlocuiește cu `overwrite: true`, doar cu acordul omului. Pozele de pe calculator sau telefon intră prin linkul din `arc_produs_stare`, numite după cod.
+
+# În panou, dacă omul vrea să lucreze singur
+
+Branduri și colecții › Branduri, Colecții · Catalog › Șabloane de produs, Coduri produse · Catalog › Șabloane de produs › „+ Produs nou (cu codurile lui)” · Baza › Finisaje, Module, Culori piese · Configurator › Serii configurabile · Pagini site › Poze. „Cum se face?” de pe fiecare ecran are pașii.
