@@ -181,8 +181,8 @@ O descriere bună spune ce e, din ce e făcut și la ce folosește. Slab: „Un 
 | Tip | `kind` | `produs` (implicit); `rama-configurata` = ramă Vectis fotografiată; `rama`, `mecanism`, `maneta`, `accesoriu` = componente |
 | Preț de listă, fără TVA | `price` | `89`, împreună cu moneda; intern |
 | Monedă | `currency` | `EUR` sau `RON` |
-| Disponibilitate | `availability` | `stoc`, `la-comanda`, `nu-se-mai-face`; intern |
-| Observații | `notes` | interne |
+| Disponibilitate | `availability` | `stoc`, `la-comanda`, `nu-se-mai-face` (scos din fabricație); intern |
+| Observații | `notes` | „Producătorul nu îl mai face din nov. 2026 (lista 2027).” Interne |
 | Poză | `arc_adauga_poze`, `target: "cod"` | fără ea clientul vede doar un desen sau o culoare |
 | Denumire | automat | din șablon, finisaj, posturi și module |
 | Brand, colecție, familie | automat | din șablon |
