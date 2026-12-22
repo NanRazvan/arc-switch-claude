@@ -103,7 +103,7 @@ Condu omul de la 1 la 3, dar nu-l ține blocat la 3: spune „se poate pune pe s
 
 ## Pozele
 
-- **Poze trimise în conversație**: nu pot trece prin conector. Spune asta simplu și dă linkul pentru poze din `arc_produs_stare` (pagina `/admin/poze-produse?sablon=…`). Omul trage acolo toate fișierele odată, ele se potrivesc cu codurile după nume, apoi **apasă butonul „Pune pozele”**: fără el nu se salvează nimic. Roagă-l să le numească după codul ARC sau al producătorului: `N12-120-BB.jpg` merge pe cod, `N12-120-BB_2.jpg` în galeria produsului.
+- **Poze trimise în conversație**: nu pot trece prin conector. Spune asta simplu și dă linkul pentru poze din `arc_produs_stare` (pagina `/admin/poze-produse?sablon=…`). Omul trage acolo toate fișierele odată, ele se potrivesc cu codurile după nume, apoi **apasă butonul de sub tabel** („Pune 7 poze”): fără el nu se salvează nimic. Roagă-l să le numească după codul ARC sau al producătorului: `N12-120-BB.jpg` merge pe cod, `N12-120-BB_2.jpg` în galeria produsului.
 - **Linkuri**: `arc_adauga_poze`, cu link https direct spre poză sau link Google Drive deschis pentru „oricine are linkul”. Un link spre o pagină cu poze nu merge. Unealta nu are probă: arată întâi lista „poză › cod” și cere „da”. Folosește doar linkuri date de om sau de furnizorul lui.
 - **Unde merge poza**: produsul singur, din față, pe codul lui (`cod`); piesa montată într-o cameră, la `galerie`.
 - **Cum arată o poză bună**: din față, decupată (PNG) sau pe fundal alb, minimum 2.000 px pe latura lungă; JPG, PNG, WebP sau AVIF. HEIC de pe telefon se convertește întâi.
