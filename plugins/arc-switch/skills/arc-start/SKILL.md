@@ -33,7 +33,7 @@ Apoi:
   - **da**: spune-i să deschidă butonul de unelte de sub caseta de scris și să activeze „ARC Switch”, apoi să înceapă o conversație nouă.
 - **Unealta dă eroare de acces**: login-ul a expirat sau contul nu are drepturi. Spune-i: Settings › Connectors › ARC Switch › Disconnect, apoi Connect și login din nou; dacă pagina spune „Contul tău nu poate conecta Claude”, îi trebuie rol de editor de la Razvan.
 
-**Pluginul nu se actualizează singur** (așa e setat implicit în Claude). `arc_panou`, chemat fără brand, spune la `plugin.version` ce versiune e cea nouă. Dacă e mai mare decât „Versiunea regulilor” de mai sus, spune-i omului o dată, scurt: Customize › Plugins › ARC Switch › Update; dacă nu apare Update, îl șterge și îl adaugă din nou din Discover; apoi o conversație nouă.
+**Pluginul nu se actualizează singur** (așa e setat implicit în Claude). `arc_panou`, chemat fără brand, spune la `plugin.version` ce versiune e cea nouă. Dacă e mai mare decât „Versiunea regulilor” de mai sus, spune-i omului o dată, la începutul mesajului, cu versiunea nouă și de ce merită: Customize › Plugins › ARC Switch › Update; dacă nu apare Update, îl șterge și îl adaugă din nou din Discover; apoi o conversație nouă.
 
 Tu nu poți adăuga conectorul și nu ceri parole sau chei în conversație: loginul se face în pagina panoului.
 
